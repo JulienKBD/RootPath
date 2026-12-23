@@ -1,0 +1,125 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
+import { jourActuel } from '@/acces/appareil'
+import { exigerSession } from '@/acces/session'
+import { quand, type Jour } from '@/regles/dates'
+import { XP } from '@/regles/xp'
+import { Refus } from './base'
+import * as competences from './competences'
+import * as etapes from './etapes'
+import { lireSaisieTache, type ErreursTache } from './saisie'
+import * as taches from './taches'
+
+export type Reponse =
+  | { ok: true; message?: string }
+  | { ok: false; erreur: string; erreurs?: ErreursTache }
+
+// Les arguments d'une action viennent du navigateur : TypeScript ne les garantit pas.
+const numero = z.number().int().positive()
+const booleen = z.boolean()
+const code = z.string().max(10)
+const preuve = z.string().max(2000).nullable()
+const niveau = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
+
+async function agir(travail: (le: Jour) => Promise<string | undefined>): Promise<Reponse> {
+  await exigerSession()
+  try {
+    const message = await travail(await jourActuel())
+    return { ok: true, ...(message && { message }) }
+  } catch (erreur) {
+    if (erreur instanceof Refus) return { ok: false, erreur: erreur.message }
+    console.error(erreur)
+    return { ok: false, erreur: "L'enregistrement a échoué. Réessaie dans un instant." }
+  } finally {
+    // Même après un refus : la page affichait peut-être un état dépassé.
+    revalidatePath('/', 'layout')
+  }
+}
+
+export const marquerFait = async (id: number, fait: boolean) =>
+  agir(async (le) => {
+    await taches.marquerFait(numero.parse(id), booleen.parse(fait), le)
+    if (fait) return `+${XP.tache} XP`
+  })
+
+export const marquerAppris = async (id: number, appris: boolean) =>
+  agir(async (le) => {
+    const revision = await taches.marquerAppris(numero.parse(id), booleen.parse(appris), le)
+    if (revision) return `${revision} revient demain pour une première révision.`
+  })
+
+export async function enregistrerTache(id: number | null, formulaire: FormData): Promise<Reponse> {
+  await exigerSession()
+  const { saisie, erreurs } = lireSaisieTache(formulaire)
+  if (erreurs) return { ok: false, erreur: 'Vérifie les champs signalés.', erreurs }
+  return agir(async () => {
+    if (id === null) {
+      await taches.ajouterTache(saisie)
+      return `Tâche ajoutée en semaine ${saisie.semaine}.`
+    }
+    await taches.modifierTache(numero.parse(id), saisie)
+    return 'Tâche modifiée.'
+  })
+}
+
+export const supprimerTache = async (id: number) =>
+  agir(async () => {
+    await taches.supprimerTache(numero.parse(id))
+    return 'Tâche supprimée.'
+  })
+
+export const reporterTache = async (id: number) =>
+  agir(async () => `Tâche reportée à la semaine ${await taches.reporterTache(numero.parse(id))}.`)
+
+export const noterCompetence = async (cible: string, valeur: number, texte: string | null) =>
+  agir(async (le) => {
+    const gagne = await competences.noterCompetence(
+      code.parse(cible),
+      niveau.parse(valeur),
+      preuve.parse(texte),
+      le,
+    )
+    return gagne ? `${cible} au niveau 3 : +${XP.acquise} XP` : `${cible} enregistrée.`
+  })
+
+export const demarrerRevision = async (cible: string) =>
+  agir(async (le) => {
+    await competences.demarrerRevision(code.parse(cible), le)
+    return `${cible} revient demain pour une première révision.`
+  })
+
+export const repondreRevision = async (cible: string, reussi: boolean) =>
+  agir(async (le) => {
+    const { reviserLe, expliqueeLe } = await competences.repondreRevision(
+      code.parse(cible),
+      booleen.parse(reussi),
+      le,
+    )
+    if (expliqueeLe) return `${cible} : tu sais l'expliquer. +${XP.expliquee} XP`
+    if (reviserLe) return `${cible} : prochaine révision ${quand(reviserLe, le)}.`
+  })
+
+export const repondreExercice = async (cible: string, reussi: boolean) =>
+  agir(async (le) => {
+    await competences.repondreExercice(code.parse(cible), booleen.parse(reussi), le)
+    return reussi ? `${cible} : niveau 3 confirmé.` : `${cible} repasse au niveau 2, à retravailler.`
+  })
+
+export const marquerJalon = async (phase: string, atteint: boolean) =>
+  agir(async (le) => {
+    await etapes.marquerJalon(code.parse(phase), booleen.parse(atteint), le)
+    if (atteint) return `Jalon de ${phase} atteint.`
+  })
+
+export const marquerProjet = async (id: string, termine: boolean, texte: string | null) =>
+  agir(async (le) => {
+    await etapes.marquerProjet(code.parse(id), booleen.parse(termine), preuve.parse(texte), le)
+    if (termine) return `Projet ${id} terminé : +${XP.projet} XP`
+  })
+
+export async function seDeconnecter(): Promise<void> {
+  const { signOut } = await import('@/acces/auth')
+  await signOut({ redirectTo: '/connexion' })
+}

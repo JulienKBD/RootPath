@@ -20,12 +20,20 @@ export async function marquerFait(id: number, fait: boolean, le: Jour): Promise<
   await base.tache.update({ where: { id }, data: { faitLe: fait ? le : null } })
 }
 
-export async function marquerAppris(id: number, appris: boolean, le: Jour): Promise<void> {
+/** Renvoie le code de la compétence si une première révision vient d'être programmée. */
+export async function marquerAppris(
+  id: number,
+  appris: boolean,
+  le: Jour,
+): Promise<string | undefined> {
   const { apprisLe, competence } = await lire(id)
   if (appris === Boolean(apprisLe)) return
   await base.tache.update({ where: { id }, data: { apprisLe: appris ? le : null } })
   if (!competence) return
-  if (appris) return demarrerRevision(competence, le)
+  if (appris) {
+    const { etape, reviserLe } = await demarrerRevision(competence, le)
+    return etape === 1 && reviserLe === ajouterJours(le, 1) ? competence : undefined
+  }
 
   const memeJour = await base.tache.count({ where: { competence, apprisLe } })
   if (memeJour === 0) await annulerRevisionLancee(competence, ajouterJours(apprisLe!, 1))

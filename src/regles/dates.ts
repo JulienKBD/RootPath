@@ -74,12 +74,14 @@ export const libelleJour = (jour: Jour): string =>
 export const jourEtMois = (jour: Jour): string => ecrire(jour, JOUR_ET_MOIS)
 
 /** « du 8 au 14 février » */
+export function periode(debut: Jour, fin: Jour): string {
+  const memeMois = debut.slice(0, 7) === fin.slice(0, 7)
+  return `du ${memeMois ? jourEtMois(debut).split(' ')[0] : jourEtMois(debut)} au ${jourEtMois(fin)}`
+}
+
 export function intervalle(semaine: number): string {
   const jours = joursDeLaSemaine(semaine)
-  const [lundi, dimanche] = [jours[0]!, jours[6]!]
-  const memeMois = lundi.slice(0, 7) === dimanche.slice(0, 7)
-  const debut = memeMois ? jourEtMois(lundi).split(' ')[0] : jourEtMois(lundi)
-  return `du ${debut} au ${jourEtMois(dimanche)}`
+  return periode(jours[0]!, jours[6]!)
 }
 
 /** « demain », « lundi », « le 17 février », « il y a 3 jours » */

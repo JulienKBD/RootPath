@@ -15,12 +15,13 @@ async function lire(code: string) {
   return base.competence.findUnique({ where: { code } })
 }
 
+/** Renvoie vrai si la compétence vient d'atteindre le niveau 3. */
 export async function noterCompetence(
   code: string,
   niveau: Niveau,
   preuve: string | null,
   le: Jour,
-): Promise<void> {
+): Promise<boolean> {
   const avant = await lire(code)
   const texte = preuve?.trim() || null
   if (niveau === 3 && !texte)
@@ -28,7 +29,7 @@ export async function noterCompetence(
 
   if ((avant?.niveau ?? 0) === niveau) {
     if (avant && texte) await base.competence.update({ where: { code }, data: { preuve: texte } })
-    return
+    return false
   }
   const etat = {
     niveau,
@@ -40,9 +41,14 @@ export async function noterCompetence(
     base.competence.upsert({ where: { code }, create: { code, ...etat }, update: etat }),
     base.releve.create({ data: { competence: code, niveau, le } }),
   ])
+  return niveau === 3
 }
 
-async function appliquer(code: string, regle: (revision: Revision) => Revision) {
+/** Renvoie la révision telle qu'elle est après la règle. */
+async function appliquer(
+  code: string,
+  regle: (revision: Revision) => Revision,
+): Promise<Revision> {
   const ligne = await lire(code)
   const avant: Revision = {
     etape: (ligne?.etape ?? 0) as Etape,
@@ -50,17 +56,18 @@ async function appliquer(code: string, regle: (revision: Revision) => Revision) 
     expliqueeLe: ligne?.expliqueeLe ?? null,
   }
   const apres = regle(avant)
-  if (apres === avant) return
+  if (apres === avant) return avant
   if (!ligne)
     await base.competence.upsert({ where: { code }, create: { code, ...apres }, update: {} })
   // Sur l'état lu : la seconde réponse d'un double clic ne trouve plus rien à modifier.
   else await base.competence.updateMany({ where: { code, ...avant }, data: apres })
+  return apres
 }
 
-export const demarrerRevision = (code: string, le: Jour): Promise<void> =>
+export const demarrerRevision = (code: string, le: Jour): Promise<Revision> =>
   appliquer(code, (revision) => demarrer(revision, le))
 
-export const repondreRevision = (code: string, reussi: boolean, le: Jour): Promise<void> =>
+export const repondreRevision = (code: string, reussi: boolean, le: Jour): Promise<Revision> =>
   appliquer(code, (revision) => repondre(revision, reussi, le))
 
 /** Annule un premier rendez-vous jamais honoré, quand la tâche qui l'a lancé est décochée. */

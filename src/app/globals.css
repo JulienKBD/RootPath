@@ -1,1 +1,327 @@
 @import 'tailwindcss';
+
+/* Couleurs relevées sur la maquette. Le vert est réservé aux actions et à la progression. */
+:root {
+  color-scheme: dark;
+  --fond: #0e141b;
+  --carte: #151e28;
+  --creux: #1b2632;
+  --trait: #263242;
+  --trait-fort: #62748a;
+  --texte: #e8eef4;
+  --doux: #9fadbd;
+  --vert: #4ade80;
+  --vert-fond: #16301f;
+  --sur-vert: #062411;
+  --rouge: #ff9d94;
+}
+
+:root[data-theme='clair'] {
+  color-scheme: light;
+  --fond: #f3f6f8;
+  --carte: #ffffff;
+  --creux: #eaf0f4;
+  --trait: #d5dee6;
+  --trait-fort: #74869a;
+  --texte: #101b25;
+  --doux: #4a5b6c;
+  --vert: #08763a;
+  --vert-fond: #dcf3e4;
+  --sur-vert: #ffffff;
+  --rouge: #b3261e;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-black: #000;
+  --color-fond: var(--fond);
+  --color-carte: var(--carte);
+  --color-creux: var(--creux);
+  --color-trait: var(--trait);
+  --color-trait-fort: var(--trait-fort);
+  --color-texte: var(--texte);
+  --color-doux: var(--doux);
+  --color-vert: var(--vert);
+  --color-vert-fond: var(--vert-fond);
+  --color-sur-vert: var(--sur-vert);
+  --color-rouge: var(--rouge);
+  --font-sans: var(--police-texte), system-ui, sans-serif;
+  --font-mono: var(--police-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--fond);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    color: var(--texte);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vert);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--vert);
+    color: var(--sur-vert);
+  }
+}
+
+@layer components {
+  .carte {
+    @apply rounded-2xl border border-trait bg-carte p-5 sm:p-7;
+  }
+
+  .titre-carte {
+    @apply text-lg leading-tight font-semibold tracking-[-0.01em];
+  }
+
+  /* Étiquettes et chiffres : la police à chasse fixe s'arrête là. */
+  .etiquette {
+    @apply font-mono text-[0.8125rem] leading-tight text-doux;
+  }
+
+  .lien {
+    @apply rounded-sm text-doux underline decoration-trait-fort underline-offset-4 hover:text-texte hover:decoration-texte;
+  }
+
+  .bouton {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-trait-fort px-4 text-center leading-tight font-medium hover:bg-creux disabled:cursor-default disabled:opacity-60;
+  }
+
+  .bouton-vert {
+    @apply border-transparent bg-vert font-semibold text-sur-vert hover:bg-vert hover:opacity-90;
+  }
+
+  .champ {
+    @apply min-h-11 w-full rounded-xl border border-trait-fort bg-fond px-3 text-base text-texte aria-invalid:border-rouge;
+  }
+
+  /* « Fait » et « Appris » : une vraie case, avec une zone de toucher large. */
+  .pastille {
+    @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-trait px-3 text-[0.9375rem] text-doux select-none hover:border-trait-fort hover:text-texte;
+    @apply has-checked:border-transparent has-checked:bg-vert-fond has-checked:text-texte;
+    @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-vert;
+  }
+
+  .pastille input {
+    @apply sr-only;
+  }
+
+  .pastille .coche {
+    @apply grid size-5 place-items-center rounded-md border-2 border-trait-fort text-transparent;
+  }
+
+  .pastille input:checked + .coche {
+    @apply border-vert bg-vert text-sur-vert;
+  }
+
+  /* Un choix parmi plusieurs, sur toute la largeur. */
+  .option {
+    @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-trait px-3.5 py-2 text-doux hover:border-trait-fort hover:text-texte;
+    @apply has-checked:border-vert has-checked:bg-vert-fond has-checked:text-texte;
+    @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-vert;
+  }
+
+  dialog {
+    @apply m-auto max-h-dvh max-w-none border-0 bg-transparent p-0 text-texte backdrop:bg-black/60;
+  }
+}
+
+/* Les panneaux arrivent du bas sur téléphone et de la droite sur ordinateur : on voit d'où ils viennent. */
+@layer components {
+  .panneau {
+    @apply mx-0 mt-auto mb-0 max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-2xl border-t border-trait bg-carte p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:my-0 sm:mr-0 sm:ml-auto sm:h-dvh sm:max-h-dvh sm:w-[27rem] sm:rounded-none sm:border-t-0 sm:border-l sm:p-7;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panneau[open] {
+      animation: entrer 180ms ease-out;
+    }
+
+    .annonce {
+      animation: entrer 180ms ease-out;
+    }
+  }
+}
+
+@keyframes entrer {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .pastille input:checked + .coche {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Le chemin : chaque phase occupe la place de ses semaines. */
+.chemin > [data-semaines] {
+  flex: 1 1 0;
+}
+.chemin > [data-semaines='4'] {
+  flex-grow: 4;
+}
+.chemin > [data-semaines='5'] {
+  flex-grow: 5;
+}
+.chemin > [data-semaines='6'] {
+  flex-grow: 6;
+}
+.chemin > [data-semaines='7'] {
+  flex-grow: 7;
+}
+.chemin > [data-semaines='8'] {
+  flex-grow: 8;
+}
+.chemin > [data-semaines='9'] {
+  flex-grow: 9;
+}
+.chemin > [data-semaines='12'] {
+  flex-grow: 12;
+}
+
+/* L'arbre : un tronc par phase, une branche par famille, des nœuds reliés. */
+.tronc {
+  position: relative;
+  padding: 0 0 3.5rem 2.75rem;
+  scroll-margin-top: 1.5rem;
+}
+.tronc::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.9375rem;
+  width: 2px;
+  background: var(--trait);
+}
+.tronc[data-etat='finie']::before {
+  background: var(--vert);
+}
+.tronc:last-child::before {
+  bottom: auto;
+  height: 1rem;
+}
+.repere {
+  position: absolute;
+  top: -0.25rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-width: 2px;
+  border-radius: 50%;
+}
+
+.branche {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+}
+.branche::before {
+  content: '';
+  position: absolute;
+  top: 0.6875rem;
+  left: -1.75rem;
+  width: 1.25rem;
+  height: 2px;
+  background: var(--trait);
+}
+.tronc[data-etat='finie'] .branche::before {
+  background: var(--vert);
+}
+
+.chaine {
+  display: grid;
+  gap: 0.75rem;
+}
+.chaine > li {
+  position: relative;
+}
+.chaine > li + li::before {
+  content: '';
+  position: absolute;
+  background: var(--trait-fort);
+  opacity: 0.6;
+  top: -0.75rem;
+  left: 1.5rem;
+  width: 2px;
+  height: 0.75rem;
+}
+.chaine > li[data-ouvert='true']::before {
+  background: var(--vert);
+  opacity: 1;
+}
+
+.noeud {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--trait);
+  border-radius: 0.75rem;
+  background: var(--carte);
+}
+.noeud:hover {
+  border-color: var(--trait-fort);
+}
+.noeud[data-niveau='3'] {
+  border-color: var(--vert);
+  background: var(--vert-fond);
+}
+
+@media (min-width: 64rem) {
+  .branche {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: center;
+  }
+  .branche::before {
+    top: 50%;
+  }
+  .chaine {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .chaine > li + li::before {
+    top: 50%;
+    left: -1.75rem;
+    width: 1.75rem;
+    height: 2px;
+  }
+  .noeud {
+    display: block;
+    min-height: 5.5rem;
+    padding: 0.75rem 0.875rem;
+  }
+}
