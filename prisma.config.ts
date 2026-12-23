@@ -4,4 +4,6 @@ import { defineConfig } from 'prisma/config'
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: { path: 'prisma/migrations' },
+  // Jamais ouverte par Prisma, mais son moteur refuse de démarrer sans adresse.
+  datasource: { url: 'file:./donnees/rootpath.db' },
 })
