@@ -51,6 +51,7 @@ it('calcule les cinq badges de la maquette', () => {
         niveaux: {},
         jalons: jalons(),
         projets: new Set(),
+        certifications: new Set(),
         meilleureSerie: 0,
         ...e,
       }).map((badge) => [badge.id, badge]),
@@ -73,4 +74,6 @@ it('calcule les cinq badges de la maquette', () => {
   const pret = lire({ niveaux: a3(TOUS_LES_CODES), jalons: jalons('P5'), projets: new Set(['2']) })
   expect(pret.audit?.obtenu).toBe(true)
   expect(pret.pt1).toMatchObject({ obtenu: true, detail: 'prêt à la passer' })
+  const certifie = lire({ certifications: new Set(['pt1']) })
+  expect(certifie.pt1).toMatchObject({ obtenu: true, detail: 'obtenue' })
 })

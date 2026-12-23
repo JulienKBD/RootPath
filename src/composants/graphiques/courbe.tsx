@@ -1,22 +1,17 @@
 'use client'
 
-import { useState } from 'react'
 import { PHASES } from '@/contenu/phases'
 import { intervalle, NB_SEMAINES } from '@/regles/dates'
+import { AxeDesMois, Bulle, useSemaineVisee } from './semaines'
 
 type Props = {
   /** En pourcentage, à la fin de chaque semaine depuis le départ. */
   reelle: number[]
   prevue: number[]
+  /** Page Progression : plus haute, et le tableau donne chaque semaine. */
+  detaillee?: boolean
 }
 
-/** Semaines où commence un mois, pour des repères de temps familiers. */
-const MOIS = [
-  { nom: 'janv.', semaine: 0 },
-  { nom: 'avr.', semaine: 12.5 },
-  { nom: 'juil.', semaine: 25.5 },
-  { nom: 'oct.', semaine: 38.6 },
-]
 const PALIERS = [0, 50, 100]
 
 const x = (semaine: number) => (100 * semaine) / NB_SEMAINES
@@ -26,29 +21,20 @@ const trace = (valeurs: number[]) =>
 /**
  * Deux dessins superposés : les tracés s'étirent avec la carte, les points et les textes gardent leur taille.
  */
-export function Courbe({ reelle, prevue }: Props) {
-  const [vue, setVue] = useState<number | null>(null)
+export function Courbe({ reelle, prevue, detaillee = false }: Props) {
   const derniere = reelle.length - 1
+  const [vue, gestes] = useSemaineVisee(derniere, (part) => Math.round(part * NB_SEMAINES))
+  const hauteur = detaillee ? 'h-56 sm:h-80' : 'h-44'
+  const lignes = detaillee
+    ? prevue.map((_, semaine) => ({ cle: semaine, nom: `Semaine ${semaine}`, semaine })).slice(1)
+    : PHASES.map(({ id, nom, a }) => ({ cle: id, nom, semaine: a }))
   const pourcent = (valeur: number | undefined) =>
     valeur === undefined ? 'à venir' : `${Math.round(valeur)} %`
-
-  function viser(evenement: React.PointerEvent<HTMLDivElement>) {
-    const { left, width } = evenement.currentTarget.getBoundingClientRect()
-    const semaine = Math.round(((evenement.clientX - left) / width) * NB_SEMAINES)
-    setVue(Math.min(NB_SEMAINES, Math.max(1, semaine)))
-  }
-
-  function marcher(evenement: React.KeyboardEvent) {
-    const pas = { ArrowLeft: -1, ArrowRight: 1 }[evenement.key]
-    if (!pas) return
-    evenement.preventDefault()
-    setVue((avant) => Math.min(NB_SEMAINES, Math.max(1, (avant ?? derniere) + pas)))
-  }
 
   return (
     <figure className="mt-6">
       <div className="grid grid-cols-[2.5rem_1fr] text-[0.8125rem] text-doux">
-        <svg width="100%" height="176" className="overflow-visible font-mono" aria-hidden="true">
+        <svg className={`${hauteur} w-full overflow-visible font-mono`} aria-hidden="true">
           {PALIERS.map((palier) => (
             <text key={palier} x="0" y={`${100 - palier}%`} dy="4" className="fill-doux">
               {palier}%
@@ -57,16 +43,10 @@ export function Courbe({ reelle, prevue }: Props) {
         </svg>
 
         <div
-          className="relative h-44 cursor-crosshair touch-pan-y"
-          tabIndex={0}
-          role="application"
+          {...gestes}
+          className={`relative cursor-crosshair touch-pan-y ${hauteur}`}
           aria-roledescription="courbe"
           aria-label="Maîtrise réelle et prévue, semaine par semaine. Flèches gauche et droite pour lire les valeurs."
-          onPointerMove={viser}
-          onPointerDown={viser}
-          onPointerLeave={() => setVue(null)}
-          onKeyDown={marcher}
-          onBlur={() => setVue(null)}
         >
           <svg
             viewBox="0 0 100 100"
@@ -125,12 +105,7 @@ export function Courbe({ reelle, prevue }: Props) {
             />
           </svg>
           {vue !== null && (
-            <div
-              role="status"
-              className={`pointer-events-none absolute -top-2 z-10 w-44 rounded-xl border border-trait bg-creux p-3 text-texte shadow-lg shadow-black/20 ${
-                vue > NB_SEMAINES / 2 ? 'left-0' : 'right-0'
-              }`}
-            >
+            <Bulle semaine={vue}>
               <p className="text-doux">
                 Semaine {vue}, {intervalle(vue)}
               </p>
@@ -142,18 +117,12 @@ export function Courbe({ reelle, prevue }: Props) {
                 <span className="w-4 border-t-2 border-dashed border-doux" />
                 <strong className="font-semibold">{pourcent(prevue[vue])}</strong> prévu
               </p>
-            </div>
+            </Bulle>
           )}
         </div>
 
         <span />
-        <svg width="100%" height="28" className="overflow-visible" aria-hidden="true">
-          {MOIS.map(({ nom, semaine }) => (
-            <text key={nom} x={`${x(semaine)}%`} y="22" className="fill-doux">
-              {nom}
-            </text>
-          ))}
-        </svg>
+        <AxeDesMois />
       </div>
 
       <figcaption className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-doux">
@@ -170,17 +139,17 @@ export function Courbe({ reelle, prevue }: Props) {
         <table className="mt-2 w-full text-left">
           <thead className="text-doux">
             <tr>
-              <th className="py-1.5 font-normal">Fin de phase</th>
+              <th className="py-1.5 font-normal">{detaillee ? 'Fin de' : 'Fin de phase'}</th>
               <th className="py-1.5 text-right font-normal">Prévu</th>
               <th className="py-1.5 text-right font-normal">Réel</th>
             </tr>
           </thead>
           <tbody>
-            {PHASES.map(({ id, nom, a }) => (
-              <tr key={id} className="border-t border-trait">
+            {lignes.map(({ cle, nom, semaine }) => (
+              <tr key={cle} className="border-t border-trait">
                 <th className="py-1.5 font-normal">{nom}</th>
-                <td className="py-1.5 text-right font-mono">{pourcent(prevue[a])}</td>
-                <td className="py-1.5 text-right font-mono">{pourcent(reelle[a])}</td>
+                <td className="py-1.5 text-right font-mono">{pourcent(prevue[semaine])}</td>
+                <td className="py-1.5 text-right font-mono">{pourcent(reelle[semaine])}</td>
               </tr>
             ))}
           </tbody>

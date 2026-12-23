@@ -29,7 +29,7 @@ function rendezVous(etat: Etat): RendezVous[] {
 }
 
 /** Les heures comptent dans la semaine où elles sont faites. Avant le départ, dans la première. */
-function minutesParSemaine(taches: Etat['taches']): Map<number, number> {
+export function minutesParSemaine(taches: Etat['taches']): Map<number, number> {
   const minutes = new Map<number, number>()
   for (const tache of taches) {
     if (!tache.faitLe) continue
@@ -61,6 +61,8 @@ export function dresserBilan(etat: Etat, aujourdhui: Jour) {
   return {
     aujourdhui,
     semaine,
+    /** Continue après 52, quand l'année est finie. */
+    semaineReelle,
     joursAvantDepart: Math.max(0, ecart(aujourdhui, PREMIER_JOUR)),
     termine: semaineReelle > NB_SEMAINES,
     xp,
@@ -71,7 +73,13 @@ export function dresserBilan(etat: Etat, aujourdhui: Jour) {
     phases: etatsDesPhases({ niveaux, jalons, semaine }),
     aRevoir: agenda.filter(({ le }) => le <= aujourdhui),
     prochain: agenda.find(({ le }) => le > aujourdhui) ?? null,
-    badges: badges({ niveaux, jalons, projets, meilleureSerie: suite.meilleure }),
+    badges: badges({
+      niveaux,
+      jalons,
+      projets,
+      certifications: new Set(Object.keys(etat.certifications)),
+      meilleureSerie: suite.meilleure,
+    }),
     courbes: { prevue: courbePrevue(), reelle: courbeReelle(etat.releves, semaine) },
     domaines: domaines(niveaux),
   }

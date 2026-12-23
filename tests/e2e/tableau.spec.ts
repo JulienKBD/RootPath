@@ -218,6 +218,6 @@ test('exporte toutes les données', async ({ page }) => {
   expect(contenu.jalons).toEqual([{ phase: 'P0', atteintLe: '2027-01-10' }])
   // Ni les adresses des visiteurs, ni rien d'autre que la progression.
   expect(Object.keys(contenu).sort()).toEqual(
-    ['competences', 'jalons', 'projets', 'releves', 'taches', 'version'].sort(),
+    ['certifications', 'competences', 'jalons', 'projets', 'releves', 'taches', 'version'].sort(),
   )
 })

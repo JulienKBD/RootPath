@@ -9,6 +9,8 @@ const PAGES = [
   '/parcours?c=NET-1',
   '/taches',
   '/taches?semaine=22',
+  '/progression',
+  '/badges',
   '/modules/NET-1',
   '/modules/LIN-2',
   '/modules/SCR-2/quiz',
@@ -76,7 +78,11 @@ test.describe('téléphone', () => {
     await menu.getByRole('link', { name: 'Parcours' }).tap()
     await expect(page).toHaveURL('/parcours')
 
-    await menu.getByRole('button', { name: 'Réglages' }).tap()
+    await menu.getByRole('button', { name: 'Plus' }).tap()
+    await page.getByRole('link', { name: 'Badges et certifs' }).tap()
+    await expect(page).toHaveURL('/badges')
+    await expect(page.getByRole('button', { name: 'Passer en clair' })).toBeHidden()
+    await menu.getByRole('button', { name: 'Plus' }).tap()
     await page.getByRole('button', { name: 'Passer en clair' }).tap()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'clair')
     await page.reload()

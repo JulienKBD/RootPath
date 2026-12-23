@@ -12,7 +12,13 @@ const PAGES: { chemin: string; nom: string; court: string; icone: NomIcone }[] =
   { chemin: '/', nom: 'Tableau de bord', court: 'Accueil', icone: 'accueil' },
   { chemin: '/parcours', nom: 'Parcours', court: 'Parcours', icone: 'arbre' },
   { chemin: '/taches', nom: 'Tâches', court: 'Tâches', icone: 'agenda' },
+  { chemin: '/progression', nom: 'Progression', court: 'Progression', icone: 'courbe' },
+  { chemin: '/badges', nom: 'Badges et certifs', court: 'Badges', icone: 'medaille' },
 ]
+
+/** Sur téléphone, trois pages sous le pouce. Les autres sont dans « Plus », avec les réglages. */
+const PRINCIPALES = PAGES.slice(0, 3)
+const SECONDAIRES = PAGES.slice(3)
 
 function Reglages({ theme }: { theme: Theme }) {
   const [actuel, setActuel] = useState(theme)
@@ -84,7 +90,7 @@ export function Navigation({ theme }: { theme: Theme }) {
         aria-label="Pages"
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-trait bg-carte pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        {PAGES.map((page) => (
+        {PRINCIPALES.map((page) => (
           <Link
             key={page.chemin}
             href={page.chemin}
@@ -97,18 +103,33 @@ export function Navigation({ theme }: { theme: Theme }) {
         ))}
         <button
           type="button"
-          popoverTarget="reglages"
-          className="flex min-h-16 flex-col items-center justify-center gap-1 text-[0.8125rem] text-doux -outline-offset-4"
+          popoverTarget="plus"
+          data-ici={SECONDAIRES.some((page) => estIci(page.chemin))}
+          className="flex min-h-16 flex-col items-center justify-center gap-1 text-[0.8125rem] text-doux -outline-offset-4 data-[ici=true]:font-semibold data-[ici=true]:text-vert"
         >
           <Icone nom="menu" width="22" height="22" />
-          Réglages
+          Plus
         </button>
       </nav>
       <div
-        id="reglages"
+        id="plus"
         popover="auto"
         className="inset-auto right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] w-64 rounded-2xl border border-trait bg-carte p-2 text-texte shadow-lg shadow-black/30 lg:hidden"
       >
+        <nav aria-label="Autres pages" className="mb-2 border-b border-trait pb-2">
+          {SECONDAIRES.map((page) => (
+            <Link
+              key={page.chemin}
+              href={page.chemin}
+              aria-current={estIci(page.chemin) ? 'page' : undefined}
+              onClick={() => document.getElementById('plus')?.hidePopover()}
+              className="flex min-h-12 items-center gap-3 rounded-xl px-3 hover:bg-creux aria-[current=page]:font-semibold aria-[current=page]:text-vert"
+            >
+              <Icone nom={page.icone} />
+              {page.nom}
+            </Link>
+          ))}
+        </nav>
         <Reglages theme={theme} />
       </div>
     </>

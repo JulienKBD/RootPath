@@ -12,16 +12,18 @@ export type Etat = {
   /** Jour d'obtention, par phase. */
   jalons: Record<string, Jour>
   projets: Record<string, { termineLe: Jour; preuve: string }>
+  certifications: Record<string, { obtenueLe: Jour; preuve: string }>
 }
 
 /** Tout l'état, en un aller-retour groupé avec la base. Lu une seule fois par page. */
 export const lireEtat = cache(async (): Promise<Etat> => {
-  const [taches, competences, releves, jalons, projets] = await base.$transaction([
+  const [taches, competences, releves, jalons, projets, certifications] = await base.$transaction([
     base.tache.findMany({ orderBy: [{ semaine: 'asc' }, { jour: 'asc' }, { id: 'asc' }] }),
     base.competence.findMany(),
     base.releve.findMany({ orderBy: { id: 'asc' } }),
     base.jalon.findMany(),
     base.projet.findMany(),
+    base.certification.findMany(),
   ])
   return {
     taches,
@@ -30,6 +32,9 @@ export const lireEtat = cache(async (): Promise<Etat> => {
     jalons: Object.fromEntries(jalons.map(({ phase, atteintLe }) => [phase, atteintLe])),
     projets: Object.fromEntries(
       projets.map(({ id, termineLe, preuve }) => [id, { termineLe, preuve }]),
+    ),
+    certifications: Object.fromEntries(
+      certifications.map(({ id, obtenueLe, preuve }) => [id, { obtenueLe, preuve }]),
     ),
   }
 })

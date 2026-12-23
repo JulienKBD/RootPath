@@ -139,6 +139,17 @@ export const marquerProjet = async (id: string, termine: boolean, texte: string 
     if (termine) return `Projet ${id} terminé : +${XP.projet} XP`
   })
 
+export const marquerCertification = async (
+  id: string,
+  obtenueLe: string | null,
+  texte: string | null,
+) =>
+  agir(async (le) => {
+    const jour = z.string().max(10).nullable().parse(obtenueLe)
+    await etapes.marquerCertification(code.parse(id), jour, preuve.parse(texte), le)
+    return jour ? 'Certification enregistrée. Bravo !' : 'Certification retirée.'
+  })
+
 export async function seDeconnecter(): Promise<void> {
   await fermerSession()
 }

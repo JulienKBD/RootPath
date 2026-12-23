@@ -63,6 +63,13 @@ model Projet {
   preuve    String
 }
 
+/// Certifications obtenues pour de vrai. Leur description est dans src/contenu/certifications.ts.
+model Certification {
+  id        String @id
+  obtenueLe String
+  preuve    String
+}
+
 /// Sessions fermées avec « Se déconnecter ». Gardées pour toujours : un cookie copié peut être prolongé sans fin.
 model SessionFermee {
   id String   @id

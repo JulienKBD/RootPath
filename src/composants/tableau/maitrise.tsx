@@ -1,10 +1,10 @@
 import type { Bilan } from '@/regles/bilan'
 import { Jauge } from '../jauge'
-import { Courbe } from './courbe'
+import { Courbe } from '../graphiques/courbe'
 
 const POINTS = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 
-function comparer(reel: number, prevu: number): string {
+export function comparer(reel: number, prevu: number): string {
   const ecart = Math.round((reel - prevu) * 10) / 10
   if (Math.abs(ecart) < 1) return 'Pile dans le rythme prévu.'
   const points = `${POINTS.format(Math.abs(ecart))} ${Math.abs(ecart) < 2 ? 'point' : 'points'}`

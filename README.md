@@ -6,6 +6,7 @@ Il ne lance aucun lab : il dit quoi faire aujourd'hui, garde la trace et renvoie
 - **Tableau de bord** : la séance du jour, les révisions dues, le chemin parcouru, la maîtrise réelle et prévue.
 - **Parcours** : l'arbre des compétences, notées de 0 à 3. Le niveau 3 demande une preuve.
 - **Leçons et quiz** : une leçon courte par compétence, et un quiz qui valide les révisions. 15 écrites sur 47.
+- **Progression** et **Badges** : courbe, heures, pratique, XP, 23 badges et les certifications, PT1 en tête.
 - **Tâches** : le programme de l'année, à cocher (« fait », « appris »), modifier ou reporter.
 
 La conception et les règles (XP, série, révisions) sont dans [docs/superpowers/specs](docs/superpowers/specs).

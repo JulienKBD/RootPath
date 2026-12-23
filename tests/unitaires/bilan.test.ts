@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest'
 import type { Etat } from '@/donnees/lecture'
 import { dresserBilan } from '@/regles/bilan'
 
-const VIDE: Etat = { taches: [], competences: {}, releves: [], jalons: {}, projets: {} }
+const VIDE: Etat = {
+  taches: [],
+  competences: {},
+  releves: [],
+  jalons: {},
+  projets: {},
+  certifications: {},
+}
 
 let numero = 0
 const tache = (t: Partial<Etat['taches'][number]>): Etat['taches'][number] => ({

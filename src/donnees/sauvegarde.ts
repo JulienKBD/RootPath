@@ -2,11 +2,12 @@ import 'server-only'
 import { z } from 'zod'
 import { base, Refus } from './base'
 
-const VERSION = 1
+const VERSION = 2
 const jour = z.string()
 
 const schema = z.object({
-  version: z.literal(VERSION),
+  // La version 1 ne connaissait pas les certifications.
+  version: z.union([z.literal(1), z.literal(VERSION)]),
   taches: z.array(
     z.object({
       id: z.number().int(),
@@ -38,38 +39,44 @@ const schema = z.object({
   ),
   jalons: z.array(z.object({ phase: z.string(), atteintLe: jour })),
   projets: z.array(z.object({ id: z.string(), termineLe: jour, preuve: z.string() })),
+  certifications: z
+    .array(z.object({ id: z.string(), obtenueLe: jour, preuve: z.string() }))
+    .default([]),
 })
 
 export type Sauvegarde = z.infer<typeof schema>
 
 /** Toute la progression, dans un format lisible et indépendant de l'hébergeur. */
 export async function exporter(): Promise<Sauvegarde> {
-  const [taches, competences, releves, jalons, projets] = await base.$transaction([
+  const [taches, competences, releves, jalons, projets, certifications] = await base.$transaction([
     base.tache.findMany({ orderBy: { id: 'asc' } }),
     base.competence.findMany({ orderBy: { code: 'asc' } }),
     base.releve.findMany({ orderBy: { id: 'asc' } }),
     base.jalon.findMany({ orderBy: { phase: 'asc' } }),
     base.projet.findMany({ orderBy: { id: 'asc' } }),
+    base.certification.findMany({ orderBy: { id: 'asc' } }),
   ])
-  return { version: VERSION, taches, competences, releves, jalons, projets }
+  return { version: VERSION, taches, competences, releves, jalons, projets, certifications }
 }
 
 /** Remplace tout le contenu de la base, en une seule fois : en cas d'échec, rien ne change. */
 export async function restaurer(contenu: unknown): Promise<Sauvegarde> {
   const lu = schema.safeParse(contenu)
   if (!lu.success) throw new Refus("Ce fichier n'est pas une sauvegarde de rootpath.")
-  const { taches, competences, releves, jalons, projets } = lu.data
+  const { taches, competences, releves, jalons, projets, certifications } = lu.data
   await base.$transaction([
     base.tache.deleteMany(),
     base.competence.deleteMany(),
     base.releve.deleteMany(),
     base.jalon.deleteMany(),
     base.projet.deleteMany(),
+    base.certification.deleteMany(),
     base.tache.createMany({ data: taches }),
     base.competence.createMany({ data: competences }),
     base.releve.createMany({ data: releves }),
     base.jalon.createMany({ data: jalons }),
     base.projet.createMany({ data: projets }),
+    base.certification.createMany({ data: certifications }),
   ])
   return lu.data
 }

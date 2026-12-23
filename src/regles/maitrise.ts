@@ -59,14 +59,15 @@ export function courbeReelle(releves: readonly Releve[], semaine: number): numbe
 }
 
 const DOMAINES = [
-  { nom: 'Systèmes', familles: ['LIN', 'WIN'] },
-  { nom: 'Réseau', familles: ['NET'] },
-  { nom: 'Scripts et crypto', familles: ['SCR', 'CRY'] },
-  { nom: 'Web', familles: ['WEB'] },
-  { nom: 'Pentest', familles: ['PEN'] },
-  { nom: 'Active Directory', familles: ['AD'] },
-  { nom: 'Rapport et veille', familles: ['REP', 'DEF', 'VEI'] },
-].map(({ nom, familles }) => ({
+  { id: 'systemes', nom: 'Systèmes', familles: ['LIN', 'WIN'] },
+  { id: 'net', nom: 'Réseau', familles: ['NET'] },
+  { id: 'scripts', nom: 'Scripts et crypto', familles: ['SCR', 'CRY'] },
+  { id: 'web', nom: 'Web', familles: ['WEB'] },
+  { id: 'pentest', nom: 'Pentest', familles: ['PEN'] },
+  { id: 'ad', nom: 'Active Directory', familles: ['AD'] },
+  { id: 'rapport', nom: 'Rapport et veille', familles: ['REP', 'DEF', 'VEI'] },
+].map(({ id, nom, familles }) => ({
+  id,
   nom,
   codes: TOUS_LES_CODES.filter((code) => familles.includes(code.split('-')[0]!)),
 }))
