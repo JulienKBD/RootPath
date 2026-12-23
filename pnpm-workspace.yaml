@@ -1,0 +1,8 @@
+# Seuls ces paquets peuvent exécuter un script à l'installation.
+allowBuilds:
+  '@prisma/client': false
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  sharp: true
+  unrs-resolver: true

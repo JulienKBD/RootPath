@@ -1,0 +1,130 @@
+/** Chaque adresse est contrôlée par `pnpm liens`. Le nom complète « Ouvrir … » sur les boutons. */
+export const LIENS = {
+  // Plateformes
+  tryhackme: { nom: 'TryHackMe', url: 'https://tryhackme.com/' },
+  jrPentester: {
+    nom: 'TryHackMe',
+    url: 'https://tryhackme.com/path/outline/jrpenetrationtester',
+  },
+  htb: { nom: 'Hack The Box', url: 'https://www.hackthebox.com/' },
+  htbAcademy: { nom: 'HTB Academy', url: 'https://academy.hackthebox.com/' },
+  rootMe: { nom: 'Root-Me', url: 'https://www.root-me.org/' },
+  bandit: { nom: 'OverTheWire', url: 'https://overthewire.org/wargames/bandit/' },
+  ctftime: { nom: 'CTFtime', url: 'https://ctftime.org/' },
+
+  // Fondamentaux
+  linuxJourney: { nom: 'Linux Journey', url: 'https://labex.io/linuxjourney' },
+  netacad: { nom: 'Cisco Networking Academy', url: 'https://www.netacad.com/' },
+  kali: { nom: 'la doc Kali', url: 'https://www.kali.org/docs/virtualization/' },
+  bash: { nom: 'le manuel Bash', url: 'https://www.gnu.org/software/bash/manual/bash.html' },
+  sousReseaux: { nom: 'les exercices', url: 'https://subnettingpractice.com/' },
+  wireshark: {
+    nom: 'le guide Wireshark',
+    url: 'https://www.wireshark.org/docs/wsug_html_chunked/',
+  },
+  socket: { nom: 'la doc Python', url: 'https://docs.python.org/fr/3/library/socket.html' },
+  urllib: { nom: 'la doc Python', url: 'https://docs.python.org/fr/3/library/urllib.request.html' },
+  reglagesTls: { nom: 'le générateur Mozilla', url: 'https://ssl-config.mozilla.org/' },
+  powershell: {
+    nom: 'PowerShell 101',
+    url: 'https://learn.microsoft.com/fr-fr/powershell/scripting/learn/ps101/00-introduction',
+  },
+
+  // Web
+  mdnHttp: { nom: 'MDN', url: 'https://developer.mozilla.org/fr/docs/Web/HTTP' },
+  burp: {
+    nom: 'le guide Burp',
+    url: 'https://portswigger.net/burp/documentation/desktop/getting-started',
+  },
+  psTous: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/all-labs' },
+  psMystere: {
+    nom: 'PortSwigger',
+    url: 'https://portswigger.net/web-security/mystery-lab-challenge',
+  },
+  psAcces: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/access-control' },
+  psCors: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/cors' },
+  psFuites: {
+    nom: 'PortSwigger',
+    url: 'https://portswigger.net/web-security/information-disclosure',
+  },
+  psSql: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/sql-injection' },
+  psCommandes: {
+    nom: 'PortSwigger',
+    url: 'https://portswigger.net/web-security/os-command-injection',
+  },
+  psXss: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/cross-site-scripting' },
+  psCsrf: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/csrf' },
+  psAuth: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/authentication' },
+  psJwt: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/jwt' },
+  psSsrf: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/ssrf' },
+  psFichiers: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/file-upload' },
+  psRepertoires: {
+    nom: 'PortSwigger',
+    url: 'https://portswigger.net/web-security/file-path-traversal',
+  },
+  psApi: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/api-testing' },
+  psLogique: { nom: 'PortSwigger', url: 'https://portswigger.net/web-security/logic-flaws' },
+  juiceShop: { nom: 'Juice Shop', url: 'https://owasp.org/projects/juice-shop' },
+  wstg: { nom: 'le WSTG', url: 'https://owasp.org/projects/web-security-testing-guide' },
+  top10: { nom: "l'OWASP Top 10", url: 'https://top10.owasp.org/2025/' },
+  top10Api: {
+    nom: "l'OWASP API Top 10",
+    url: 'https://api-security.owasp.org/editions/2023/en/0x11-t10/',
+  },
+  menaces: { nom: 'le guide OWASP', url: 'https://community.owasp.org/Threat_Modeling' },
+  osv: { nom: 'OSV-Scanner', url: 'https://google.github.io/osv-scanner/' },
+
+  // Réseau et systèmes
+  nmap: { nom: 'le guide Nmap', url: 'https://nmap.org/man/fr/' },
+  metasploit: { nom: 'la doc Metasploit', url: 'https://docs.metasploit.com/' },
+  hashcat: { nom: 'le wiki Hashcat', url: 'https://hashcat.net/wiki/' },
+  gtfobins: { nom: 'GTFOBins', url: 'https://gtfobins.org/' },
+  lolbas: { nom: 'LOLBAS', url: 'https://lolbas-project.github.io/' },
+  ssh: { nom: 'le manuel SSH', url: 'https://man.openbsd.org/ssh' },
+  nvd: { nom: 'la base NVD', url: 'https://nvd.nist.gov/' },
+  kev: {
+    nom: 'le catalogue CISA',
+    url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',
+  },
+
+  // Active Directory
+  adds: {
+    nom: 'Microsoft Learn',
+    url: 'https://learn.microsoft.com/fr-fr/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview',
+  },
+  evaluation: {
+    nom: 'le centre Microsoft',
+    url: 'https://www.microsoft.com/fr-fr/evalcenter/',
+  },
+  kerberos: {
+    nom: 'Microsoft Learn',
+    url: 'https://learn.microsoft.com/fr-fr/windows-server/security/kerberos/kerberos-authentication-overview',
+  },
+  evenements: {
+    nom: 'Microsoft Learn',
+    url: 'https://learn.microsoft.com/fr-fr/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor',
+  },
+  bloodhound: { nom: 'la doc BloodHound', url: 'https://bloodhound.specterops.io/home' },
+  goad: { nom: 'GOAD', url: 'https://github.com/Orange-Cyberdefense/GOAD' },
+
+  // Rapport, défense, veille
+  cvss: { nom: 'le calculateur CVSS', url: 'https://www.first.org/cvss/calculator/4.0' },
+  attack: { nom: 'MITRE ATT&CK', url: 'https://attack.mitre.org/' },
+  certfr: { nom: 'le CERT-FR', url: 'https://cert.cyber.gouv.fr/' },
+  cisa: { nom: 'la CISA', url: 'https://www.cisa.gov/news-events/cybersecurity-advisories' },
+  psRecherche: { nom: 'PortSwigger Research', url: 'https://portswigger.net/research' },
+} as const satisfies Record<string, { nom: string; url: string }>
+
+export type CleLien = keyof typeof LIENS
+
+/** Sources de la page Veille, en attendant les titres automatiques (étape 4). */
+export const SOURCES_VEILLE = [LIENS.certfr, LIENS.cisa, LIENS.psRecherche]
+
+const nomParHote = new Map(Object.values(LIENS).map(({ nom, url }) => [new URL(url).host, nom]))
+const nomParUrl = new Map<string, string>(Object.values(LIENS).map(({ nom, url }) => [url, nom]))
+
+/** Le nom connu d'un site, sinon son domaine. */
+export function nomDuLien(url: string): string {
+  const { host } = new URL(url)
+  return nomParUrl.get(url) ?? nomParHote.get(host) ?? host.replace(/^www\./, '')
+}

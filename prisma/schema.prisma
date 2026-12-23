@@ -1,0 +1,73 @@
+// La base ne garde que ce qui change : l'état et les tâches. Le contenu fixe est dans src/contenu.
+// Un jour est une chaîne AAAA-MM-JJ, dans le fuseau de l'appareil au moment de l'action.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Tache {
+  id         Int     @id @default(autoincrement())
+  semaine    Int
+  /// 1 = lundi, 7 = dimanche. Vide : n'importe quel jour de la semaine.
+  jour       Int?
+  /// lecon, guide, lab, projet ou fiche
+  genre      String
+  titre      String
+  competence String?
+  minutes    Int
+  lien       String?
+  faitLe     String?
+  apprisLe   String?
+
+  @@index([semaine])
+  @@index([competence])
+}
+
+model Competence {
+  code        String  @id
+  niveau      Int     @default(0)
+  preuve      String?
+  /// Jour du passage au niveau 3
+  acquiseLe   String?
+  /// Exercice refait avec succès, au moins 28 jours après
+  confirmeeLe String?
+  /// Révision en attente : 0 aucune, 1 = J+1, 2 = J+7, 3 = J+30
+  etape       Int     @default(0)
+  reviserLe   String?
+  expliqueeLe String?
+}
+
+/// Un relevé par changement de niveau : la courbe réelle en dépend.
+model Releve {
+  id         Int    @id @default(autoincrement())
+  competence String
+  niveau     Int
+  le         String
+
+  @@index([le])
+}
+
+model Jalon {
+  phase     String @id
+  atteintLe String
+}
+
+model Projet {
+  id        String @id
+  termineLe String
+  preuve    String
+}
+
+/// Connexions ratées, effacées au bout d'un quart d'heure.
+model Tentative {
+  id      Int      @id @default(autoincrement())
+  adresse String
+  le      DateTime @default(now())
+
+  @@index([adresse, le])
+}

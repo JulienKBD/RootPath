@@ -1,0 +1,105 @@
+import { pause, semaine } from './modele'
+
+/** Web et API (110 h), puis la marge et le déménagement. */
+export const SEMAINES_P2 = [
+  semaine(9, 'Comprendre une requête web complète', {
+    lun: ['WEB-1', 'Requêtes, cookies, sessions et CORS', { lien: 'mdnHttp' }],
+    mar: ['WEB-2', 'Burp : intercepter, rejouer, modifier', { lien: 'burp' }],
+    jeu: ['WEB-1', 'CORS : deux labs sans solution', { lien: 'psCors' }],
+    sam: [
+      'WEB-2',
+      'Installer Juice Shop dans le labo et le cartographier avec Burp',
+      { lien: 'juiceShop' },
+    ],
+    dim: ['WEB-1', "Raconter une requête, de l'adresse à la réponse"],
+  }),
+  semaine(10, 'Voir ce que tu ne devrais pas voir', {
+    lun: ['WEB-3', 'IDOR, élévation verticale et horizontale', { lien: 'psAcces' }],
+    mar: ['WEB-3', "Contrôle d'accès : les labs Apprentice", { lien: 'psAcces' }],
+    jeu: ['WEB-3', "Contrôle d'accès : labs Practitioner, sans solution", { lien: 'psAcces' }],
+    sam: [null, 'CTF du trimestre : une épreuve web, puis ton write-up', { lien: 'ctftime' }],
+    dim: ['WEB-3', 'Repérer et corriger un IDOR'],
+  }),
+  semaine(11, 'Traquer les mauvais réglages', {
+    lun: ['WEB-4', 'Mauvaise configuration dans le Top 10:2025', { lien: 'top10' }],
+    mar: ['WEB-4', "Fuites d'informations : les labs", { lien: 'psFuites' }],
+    jeu: ['WEB-5', "Auditer les dépendances d'un de tes projets", { lien: 'osv' }],
+    sam: ['WEB-4', 'Durcir un serveur web du labo : en-têtes, erreurs, comptes par défaut'],
+    dim: ['WEB-5', 'Dépendances : trouver, trier, corriger'],
+  }),
+  semaine(12, 'Injecter à la main', {
+    lun: ['WEB-6', 'Injection SQL : la requête derrière la page', { lien: 'psSql' }],
+    mar: ['WEB-6', 'Injection SQL : les labs UNION', { lien: 'psSql' }],
+    jeu: ['WEB-6', "Injection SQL à l'aveugle, sans solution", { lien: 'psSql' }],
+    sam: ['WEB-6', 'Injection de commandes : exploiter, puis corriger', { lien: 'psCommandes' }],
+    dim: ['WEB-6', 'Injections : preuve, impact, correction'],
+  }),
+  semaine(13, 'Faire exécuter ton code au navigateur', {
+    lun: ['WEB-7', 'XSS réfléchi, stocké et DOM', { lien: 'psXss' }],
+    mar: ['WEB-7', 'XSS : les labs Apprentice', { lien: 'psXss' }],
+    jeu: ['WEB-7', 'CSRF : deux labs sans solution', { lien: 'psCsrf' }],
+    sam: ['WEB-7', "Juice Shop : un XSS, l'impact, la correction", { lien: 'juiceShop' }],
+    dim: ['WEB-7', 'XSS et CSRF : la différence et les défenses'],
+  }),
+  semaine(14, 'Casser une connexion mal faite', {
+    lun: ['WEB-8', 'Mots de passe, sessions et second facteur', { lien: 'psAuth' }],
+    mar: ['WEB-8', 'Authentification : les labs Apprentice', { lien: 'psAuth' }],
+    jeu: ['WEB-8', 'JWT : deux labs sans solution', { lien: 'psJwt' }],
+    sam: [
+      'WEB-8',
+      "Projet 3 : authentification et secrets, avec l'accord de l'équipe",
+      { genre: 'projet' },
+    ],
+    dim: ['WEB-8', 'Les erreurs classiques avec un JWT'],
+  }),
+  semaine(15, 'Faire agir le serveur à ta place', {
+    lun: ['WEB-9', 'SSRF : le principe et les cibles', { lien: 'psSsrf' }],
+    mar: ['WEB-9', 'Traversée de répertoires : les labs', { lien: 'psRepertoires' }],
+    jeu: ['WEB-9', 'Envoi de fichiers, sans solution', { lien: 'psFichiers' }],
+    sam: [null, 'CTF du trimestre, puis ton write-up', { lien: 'ctftime' }],
+    dim: ['WEB-9', 'SSRF, fichiers, répertoires : trois défenses'],
+  }),
+  semaine(16, 'Tester une API avec sa documentation', {
+    lun: ['WEB-10', "Les dix risques des API selon l'OWASP", { lien: 'top10Api' }],
+    mar: ['WEB-10', "API : trouver les points d'entrée cachés", { lien: 'psApi' }],
+    jeu: ['WEB-10', 'API : labs Practitioner, sans solution', { lien: 'psApi' }],
+    sam: ['WEB-10', "Projet 3 : passer l'API en revue", { genre: 'projet' }],
+    dim: ['WEB-10', 'Ta liste de contrôle pour une API'],
+  }),
+  semaine(17, 'Penser en attaquant dès la conception', {
+    lun: ['WEB-11', 'Modéliser les menaces', { lien: 'menaces' }],
+    mar: ['WEB-11', 'Failles de logique métier : les labs', { lien: 'psLogique' }],
+    jeu: ['WEB-12', 'Choisir dans le WSTG les tests de ton audit', { lien: 'wstg' }],
+    sam: ['WEB-11', 'Projet 3 : le modèle de menaces', { genre: 'projet', lien: 'menaces' }],
+    dim: ['REP-2', "Noter trois failles et argumenter l'impact métier", { lien: 'cvss' }],
+  }),
+  semaine(18, 'Lancer ton premier audit', {
+    lun: ['PEN-1', "Périmètre et règles d'engagement de ton audit"],
+    mar: ['WEB-12', 'Projet 2 : cartographier la cible', { genre: 'projet', lien: 'wstg' }],
+    jeu: ['WEB-12', "Projet 2 : authentification et contrôle d'accès", { genre: 'projet' }],
+    sam: ['WEB-12', 'Projet 2 : prouver cinq vulnérabilités', { genre: 'projet', lien: 'wstg' }],
+    dim: ['REP-1', "Rendre tes notes d'audit reproductibles"],
+  }),
+  semaine(19, 'Corriger ce que tu as trouvé', {
+    lun: ['REP-3', "Anatomie d'un rapport : synthèse, preuves, corrections"],
+    mar: ['WEB-6', 'Projet 2 : corriger les deux failles les plus graves', { genre: 'projet' }],
+    jeu: ['WEB-3', 'Projet 2 : corriger les trois autres', { genre: 'projet' }],
+    sam: [
+      'WEB-12',
+      'Projet 2 : revérifier chaque correction, preuve à l’appui',
+      { genre: 'projet' },
+    ],
+    dim: ['DEF-1', 'Retrouver ta propre attaque dans les logs du serveur'],
+  }),
+  semaine(20, 'Rendre ton premier rapport', {
+    lun: ['REP-2', 'Défendre une note CVSS', { lien: 'cvss' }],
+    mar: ['REP-3', 'Projet 2 : la synthèse pour un non-technicien', { genre: 'projet' }],
+    jeu: ['WEB-2', 'Lab mystère : une faille sans indice', { lien: 'psMystere' }],
+    sam: ['REP-3', 'Projet 2 : finir le rapport et le relire à froid', { genre: 'projet' }],
+    dim: ['REP-4', 'Présenter ton audit en 5 minutes, en français puis en anglais'],
+  }),
+  pause(21, 'Souffler, ou finir ce qui traîne'),
+  pause(22, 'Pause : préparer le départ'),
+  pause(23, 'Pause : retour à Paris'),
+  pause(24, "Pause : s'installer"),
+]
