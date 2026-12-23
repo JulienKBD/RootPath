@@ -1,4 +1,5 @@
 import { competence } from '@/contenu/competences'
+import { aUneLecon } from '@/contenu/modules'
 import { repondreExercice, repondreRevision } from '@/donnees/actions'
 import type { Bilan, RendezVous } from '@/regles/bilan'
 import { quand } from '@/regles/dates'
@@ -21,12 +22,13 @@ function Rendezvous({ code, genre, etape, niveau }: RendezVous & { niveau: numbe
       <p className="mt-1 text-[0.9375rem] text-doux">
         {exercice
           ? insecables(`Refais un exercice sans aide. ${critere}`)
-          : 'Explique-la à voix haute en 2 minutes, sans notes.'}
+          : `Explique-la à voix haute en 2 minutes, sans notes${aUneLecon(code) ? ', puis passe le quiz' : ''}.`}
       </p>
       <Reponses
         nom={`${code}, ${titre}`}
         non={exercice ? 'Je bloque' : 'Pas encore'}
         oui={exercice ? 'Réussi' : 'Je sais'}
+        quiz={!exercice && aUneLecon(code) ? `/modules/${code}/quiz` : undefined}
         action={(exercice ? repondreExercice : repondreRevision).bind(null, code)}
       />
     </li>

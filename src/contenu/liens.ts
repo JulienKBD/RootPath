@@ -12,6 +12,41 @@ export const LIENS = {
   bandit: { nom: 'OverTheWire', url: 'https://overthewire.org/wargames/bandit/' },
   ctftime: { nom: 'CTFtime', url: 'https://ctftime.org/' },
 
+  // Rooms retrouvées dans l'index d'un moteur de recherche le 23 décembre 2026 : TryHackMe refuse les robots.
+  thmLinux1: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/linuxfundamentalspart1' },
+  thmLinux2: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/linuxfundamentalspart2' },
+  thmLinux3: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/linuxfundamentalspart3' },
+  thmWindows2: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/windowsfundamentals2x0x' },
+  thmPowershell: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/windowspowershell' },
+  thmConcepts: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/networkingconcepts' },
+  thmPaquets: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/packetsframes' },
+  thmReseaux: { nom: 'TryHackMe', url: 'https://tryhackme.com/module/network-fundamentals' },
+  thmWireshark: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/wiresharkthebasics' },
+  thmBash: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/bashscripting' },
+  thmCrypto: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/cryptographybasics' },
+  thmHachage: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/hashingbasics' },
+  thmClePublique: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/publickeycrypto' },
+  thmPentest: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/pentestingfundamentals' },
+  thmRapport: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/writingpentestreports' },
+
+  // Leçons
+  manChmod: { nom: 'le manuel', url: 'https://man7.org/linux/man-pages/man1/chmod.1.html' },
+  journalctl: { nom: 'le manuel', url: 'https://man7.org/linux/man-pages/man1/journalctl.1.html' },
+  rfcPrivees: { nom: 'la RFC 1918', url: 'https://www.rfc-editor.org/rfc/rfc1918' },
+  captures: { nom: 'le wiki Wireshark', url: 'https://wiki.wireshark.org/SampleCaptures' },
+  shellcheck: { nom: 'ShellCheck', url: 'https://www.shellcheck.net/' },
+  guideSocket: { nom: 'la doc Python', url: 'https://docs.python.org/fr/3/howto/sockets.html' },
+  owaspMotsDePasse: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html',
+  },
+  owaspTls: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html',
+  },
+  alertesCertfr: { nom: 'le CERT-FR', url: 'https://cert.cyber.gouv.fr/alerte/' },
+  guideCvss: { nom: 'le guide CVSS', url: 'https://www.first.org/cvss/v4.0/user-guide' },
+
   // Fondamentaux
   linuxJourney: { nom: 'Linux Journey', url: 'https://labex.io/linuxjourney' },
   netacad: { nom: 'Cisco Networking Academy', url: 'https://www.netacad.com/' },

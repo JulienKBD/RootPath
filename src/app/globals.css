@@ -73,6 +73,12 @@
     text-wrap: pretty;
   }
 
+  /* Une commande se lit caractère par caractère : pas de « == » ni de « --- » fusionnés. */
+  code,
+  pre {
+    font-variant-ligatures: none;
+  }
+
   :focus-visible {
     outline: 2px solid var(--vert);
     outline-offset: 2px;
@@ -146,6 +152,18 @@
     @apply relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-trait px-3.5 py-2 text-doux hover:border-trait-fort hover:text-texte;
     @apply has-checked:border-vert has-checked:bg-vert-fond has-checked:text-texte;
     @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-vert;
+  }
+
+  /* Après validation d'une question : la forme et l'icône le disent aussi, pas seulement la couleur. */
+  .option:has(input:disabled),
+  .option input:disabled {
+    @apply cursor-default;
+  }
+  .option.option-juste {
+    @apply border-vert bg-vert-fond text-texte;
+  }
+  .option.option-fausse {
+    @apply border-rouge bg-transparent text-texte;
   }
 
   dialog {

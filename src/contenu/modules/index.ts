@@ -1,0 +1,35 @@
+import { CRY_1, CRY_2 } from './crypto'
+import type { Module } from './modele'
+import { PEN_1, REP_1, VEI_1 } from './pratique'
+import { NET_1, NET_2, NET_3, NET_4 } from './reseau'
+import { SCR_1, SCR_2 } from './scripts'
+import { LIN_1, LIN_2, LIN_3, WIN_1 } from './systemes'
+
+const LISTE: Module[] = [
+  LIN_1,
+  LIN_2,
+  LIN_3,
+  NET_1,
+  NET_2,
+  NET_3,
+  NET_4,
+  SCR_1,
+  SCR_2,
+  CRY_1,
+  CRY_2,
+  WIN_1,
+  PEN_1,
+  REP_1,
+  VEI_1,
+]
+
+/**
+ * Les leçons écrites, par code. À n'importer que côté serveur : elles pèseraient lourd dans le navigateur.
+ * Sans prototype, pour qu'une adresse comme /modules/constructor ne trouve rien.
+ */
+export const MODULES: Readonly<Record<string, Module | undefined>> = Object.assign(
+  Object.create(null),
+  Object.fromEntries(LISTE.map((module) => [module.code, module])),
+)
+
+export const aUneLecon = (code: string | null): boolean => code !== null && code in MODULES

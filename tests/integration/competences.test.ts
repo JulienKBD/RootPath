@@ -3,6 +3,7 @@ import { base } from '@/donnees/base'
 import {
   demarrerRevision,
   noterCompetence,
+  passerQuiz,
   repondreExercice,
   repondreRevision,
 } from '@/donnees/competences'
@@ -120,5 +121,26 @@ describe('jalons et projets', () => {
     })
     await marquerProjet('2', false, null, '2027-05-21')
     expect((await lireEtat()).projets).toEqual({})
+  })
+})
+
+describe('quiz', () => {
+  it('fait avancer une révision due, une seule fois', async () => {
+    await demarrerRevision('NET-1', '2027-02-01')
+    expect(await passerQuiz('NET-1', true, '2027-02-02')).toMatchObject({ etape: 2 })
+    expect(await passerQuiz('NET-1', true, '2027-02-02')).toBeNull()
+    expect(await lire('NET-1')).toMatchObject({ etape: 2, reviserLe: '2027-02-08' })
+  })
+
+  it('renvoie à demain une révision ratée', async () => {
+    await demarrerRevision('NET-1', '2027-02-01')
+    await passerQuiz('NET-1', true, '2027-02-02')
+    await passerQuiz('NET-1', false, '2027-02-08')
+    expect(await lire('NET-1')).toMatchObject({ etape: 1, reviserLe: '2027-02-09' })
+  })
+
+  it('reste un simple entraînement hors échéance', async () => {
+    expect(await passerQuiz('NET-1', false, '2027-02-01')).toBeNull()
+    expect(await base.competence.count()).toBe(0)
   })
 })

@@ -70,6 +70,17 @@ export const demarrerRevision = (code: string, le: Jour): Promise<Revision> =>
 export const repondreRevision = (code: string, reussi: boolean, le: Jour): Promise<Revision> =>
   appliquer(code, (revision) => repondre(revision, reussi, le))
 
+/** Un quiz ne compte que si une révision est due. null : c'était un entraînement. */
+export async function passerQuiz(
+  code: string,
+  reussi: boolean,
+  le: Jour,
+): Promise<Revision | null> {
+  const due = (await lire(code))?.reviserLe
+  if (!due || due > le) return null
+  return repondreRevision(code, reussi, le)
+}
+
 /** Annule un premier rendez-vous jamais honoré, quand la tâche qui l'a lancé est décochée. */
 export async function annulerRevisionLancee(code: string, reviserLe: Jour): Promise<void> {
   await base.competence.updateMany({

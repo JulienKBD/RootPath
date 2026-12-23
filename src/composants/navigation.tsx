@@ -49,7 +49,10 @@ function Reglages({ theme }: { theme: Theme }) {
 
 export function Navigation({ theme }: { theme: Theme }) {
   const chemin = usePathname()
-  const estIci = (page: string) => (page === '/' ? chemin === '/' : chemin.startsWith(page))
+  const estIci = (page: string) =>
+    (page === '/' ? chemin === '/' : chemin.startsWith(page)) ||
+    // Les leçons s'ouvrent depuis le parcours.
+    (page === '/parcours' && chemin.startsWith('/modules'))
 
   return (
     <>

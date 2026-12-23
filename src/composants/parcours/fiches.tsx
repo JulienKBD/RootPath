@@ -60,6 +60,7 @@ function Explication({ fiche, aujourdhui }: { fiche: Fiche; aujourdhui: Jour }) 
             nom={`${code}, ${titre}`}
             non="Pas encore"
             oui="Je sais"
+            quiz={fiche.lecon ? `/modules/${code}/quiz` : undefined}
             action={repondreRevision.bind(null, code)}
           />
         </>
@@ -99,6 +100,13 @@ function Contenu({ fiche, aujourdhui }: { fiche: Fiche; aujourdhui: Jour }) {
         {'\u00a0: '}
         {insecables(critere.charAt(0).toLowerCase() + critere.slice(1))}
       </p>
+
+      {fiche.lecon && (
+        <Link href={`/modules/${code}`} className="bouton mt-5 w-full">
+          <Icone nom="livre" />
+          Ouvrir la leçon
+        </Link>
+      )}
 
       <ChoixNiveau key={code} fiche={fiche} />
 

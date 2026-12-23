@@ -5,6 +5,7 @@ Il ne lance aucun lab : il dit quoi faire aujourd'hui, garde la trace et renvoie
 
 - **Tableau de bord** : la séance du jour, les révisions dues, le chemin parcouru, la maîtrise réelle et prévue.
 - **Parcours** : l'arbre des compétences, notées de 0 à 3. Le niveau 3 demande une preuve.
+- **Leçons et quiz** : une leçon courte par compétence, et un quiz qui valide les révisions. 15 écrites sur 47.
 - **Tâches** : le programme de l'année, à cocher (« fait », « appris »), modifier ou reporter.
 
 La conception et les règles (XP, série, révisions) sont dans [docs/superpowers/specs](docs/superpowers/specs).
@@ -76,6 +77,9 @@ variables `TURSO_…` dans Vercel, et remplacer `hnd1` par `fra1` dans `vercel.j
 
 La première fois, `pnpm e2e` demande `pnpm exec playwright install chromium`, et sur Linux
 `sudo pnpm exec playwright install-deps chromium`.
+
+**Écrire une leçon** : ajouter un module dans `src/contenu/modules/`, puis l'inscrire dans `index.ts`. Les tests vérifient sa
+longueur, ses dix questions au moins, et que la bonne réponse ne se devine pas à sa taille.
 
 **Modifier la base** : changer `prisma/schema.prisma`, puis écrire la migration dans un nouveau dossier.
 

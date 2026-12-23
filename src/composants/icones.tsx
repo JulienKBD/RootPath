@@ -19,6 +19,9 @@ const TRACES = {
   export: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14',
   quitter: 'M10 5H5v14h5M10 12h10M16.5 8l4 4-4 4',
   fermer: 'M6 6l12 12M18 6L6 18',
+  livre:
+    'M12 7v13M12 7C10 5.500 7.500 5 4 5v13c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V5c-3.500 0-6 .5-8 2z',
+  copier: 'M9 9h10v11H9zM5 15V4h10',
   voix: 'M4.5 5.5h15v10.500h-8L7 20v-4H4.500zM8.500 10.700h7',
   drapeau: 'M6 21V4h12l-2.5 4L18 12H6',
 } as const

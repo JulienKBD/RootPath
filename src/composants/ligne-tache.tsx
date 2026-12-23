@@ -1,5 +1,7 @@
+import Link from 'next/link'
 import { GENRES, type Genre } from '@/contenu/genres'
 import { nomDuLien } from '@/contenu/liens'
+import { aUneLecon } from '@/contenu/modules'
 import { marquerAppris, marquerFait } from '@/donnees/actions'
 import type { Tache } from '@/prisma/client'
 import { duree, insecables, majuscule } from '@/regles/textes'
@@ -19,6 +21,10 @@ type Props = {
 export function LigneTache({ tache, niveau, aOuvrir = false, children }: Props) {
   const { id, titre, competence, lien, minutes } = tache
   const genre = GENRES[tache.genre as Genre]
+  const lecon =
+    ['lecon', 'fiche'].includes(tache.genre) && aUneLecon(competence)
+      ? `/modules/${competence}`
+      : null
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <div className="min-w-0 flex-1 basis-60">
@@ -28,7 +34,15 @@ export function LigneTache({ tache, niveau, aOuvrir = false, children }: Props) 
           <span>
             {genre} de {duree(minutes)}
           </span>
-          {lien && !aOuvrir && (
+          {lecon && !aOuvrir && (
+            <Link
+              href={lecon}
+              className="inline-flex min-h-6 items-center underline decoration-trait-fort underline-offset-4 hover:text-texte"
+            >
+              Lire la leçon
+            </Link>
+          )}
+          {lien && (!aOuvrir || lecon) && (
             <a
               href={lien}
               target="_blank"
@@ -57,7 +71,12 @@ export function LigneTache({ tache, niveau, aOuvrir = false, children }: Props) 
         />
         {children}
       </div>
-      {lien && aOuvrir && (
+      {lecon && aOuvrir && (
+        <Link href={lecon} className="bouton bouton-vert w-full sm:w-auto">
+          Lire la leçon
+        </Link>
+      )}
+      {lien && aOuvrir && !lecon && (
         <a
           href={lien}
           target="_blank"

@@ -4,7 +4,9 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { jourActuel } from '@/acces/appareil'
 import { exigerSession, fermerSession } from '@/acces/session'
+import { MODULES } from '@/contenu/modules'
 import { quand, type Jour } from '@/regles/dates'
+import { corriger, QUESTIONS_PAR_QUIZ, type ReponseQuiz } from '@/regles/quiz'
 import { XP } from '@/regles/xp'
 import { Refus } from './base'
 import * as competences from './competences'
@@ -90,8 +92,26 @@ export const demarrerRevision = async (cible: string) =>
     return `${cible} revient demain pour une première révision.`
   })
 
+const reponsesQuiz = z
+  .array(z.object({ numero: z.number().int().nonnegative(), choix: z.string().max(500) }))
+  .max(QUESTIONS_PAR_QUIZ)
+
+/** Le serveur corrige lui-même : le navigateur n'envoie que les réponses choisies. */
+export const passerQuiz = async (cible: string, reponses: ReponseQuiz[]) =>
+  agir(async (le) => {
+    const questions = MODULES[code.parse(cible)]?.quiz
+    const resultat = questions && corriger(questions, reponsesQuiz.parse(reponses))
+    if (!resultat) throw new Refus('Ce quiz a changé entre-temps. Recommence-le.')
+    const revision = await competences.passerQuiz(cible, resultat.reussi, le)
+    if (!revision) return
+    if (revision.expliqueeLe) return `${cible} : tu sais l'expliquer. +${XP.expliquee} XP`
+    return `${cible} : prochaine révision ${quand(revision.reviserLe!, le)}.`
+  })
+
 export const repondreRevision = async (cible: string, reussi: boolean) =>
   agir(async (le) => {
+    if (reussi && MODULES[cible])
+      throw new Refus(`${code.parse(cible)} se valide maintenant avec son quiz.`)
     const { reviserLe, expliqueeLe } = await competences.repondreRevision(
       code.parse(cible),
       booleen.parse(reussi),

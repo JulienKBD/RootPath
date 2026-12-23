@@ -1,4 +1,5 @@
 import { COMPETENCES } from '@/contenu/competences'
+import { aUneLecon } from '@/contenu/modules'
 import type { Etat } from '@/donnees/lecture'
 import type { Jour } from './dates'
 import { AUCUNE_REVISION, exerciceDu, type Etape } from './revisions'
@@ -8,6 +9,8 @@ export type Fiche = {
   code: string
   titre: string
   critere: string
+  /** Une leçon et un quiz existent pour cette compétence. */
+  lecon: boolean
   niveau: number
   preuve: string | null
   etape: Etape
@@ -27,6 +30,7 @@ export function dresserFiches(etat: Etat): Fiche[] {
       code,
       titre,
       critere,
+      lecon: aUneLecon(code),
       niveau: ligne?.niveau ?? 0,
       preuve: ligne?.preuve ?? null,
       etape: (ligne?.etape ?? AUCUNE_REVISION.etape) as Etape,

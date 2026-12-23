@@ -9,6 +9,9 @@ const PAGES = [
   '/parcours?c=NET-1',
   '/taches',
   '/taches?semaine=22',
+  '/modules/NET-1',
+  '/modules/LIN-2',
+  '/modules/SCR-2/quiz',
 ]
 
 async function verifier(page: Page) {
@@ -33,7 +36,7 @@ for (const theme of ['sombre', 'clair'])
         page,
         baseURL,
       }) => {
-        test.setTimeout(40_000)
+        test.setTimeout(60_000)
         await context.addCookies([{ name: 'theme', value: theme, url: baseURL! }])
         for (const chemin of PAGES) {
           await page.goto(chemin)

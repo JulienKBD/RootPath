@@ -28,22 +28,17 @@ test('« Appris » fait revenir la compétence le lendemain', async ({ page, unA
   await expect(revoir).toContainText('NET-4')
 })
 
-test('répondre à une révision programme la suivante', async ({ page }) => {
+test('« Pas encore » ramène la révision au lendemain', async ({ page }) => {
   await page.goto('/')
   const revoir = page.getByRole('region', { name: /À revoir/ })
-  const reseau = revoir.getByRole('group', { name: /^NET-3/ })
-  await reseau.getByRole('button', { name: 'Je sais' }).click()
-  await expect(page.getByText('NET-3 : prochaine révision mardi.')).toBeVisible()
-  await expect(reseau).toHaveCount(0)
-
-  // LIN-1 en est à sa troisième révision : elle devient « je sais l'expliquer ».
-  await revoir
-    .getByRole('group', { name: /^LIN-1/ })
-    .getByRole('button', { name: 'Je sais' })
-    .click()
-  await expect(page.getByText("LIN-1 : tu sais l'expliquer. +30 XP")).toBeVisible()
-  await expect(xp(page)).toHaveText('600 XP')
-  await expect(revoir).toContainText('Prochain rendez-vous')
+  const linux = revoir.getByRole('group', { name: /^LIN-1/ })
+  await expect(linux.getByRole('link', { name: 'Passer le quiz' })).toHaveAttribute(
+    'href',
+    '/modules/LIN-1/quiz',
+  )
+  await linux.getByRole('button', { name: 'Pas encore' }).click()
+  await expect(page.getByText('LIN-1 : prochaine révision demain.')).toBeVisible()
+  await expect(linux).toHaveCount(0)
 })
 
 test('enregistre une case touchée avant que la page soit prête', async ({ page }) => {
