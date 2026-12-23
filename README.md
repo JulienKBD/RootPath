@@ -25,11 +25,8 @@ La base est un simple fichier, `donnees/rootpath.db`, que git ignore.
 
 Gratuit pour un usage personnel : le site est chez [Vercel](https://vercel.com), la base chez [Turso](https://turso.tech).
 
-1. **GitHub** : créer un dépôt **privé** vide, puis envoyer le code.
-   ```bash
-   git remote add origin git@github.com:<compte>/rootpath.git
-   git push -u origin main
-   ```
+1. **GitHub** : le code est dans le dépôt privé [JulienKBD/RootPath](https://github.com/JulienKBD/RootPath). Il doit le
+   rester : la feuille de route contient des informations personnelles.
 2. **Turso** : sur [app.turso.tech](https://app.turso.tech), créer une base `rootpath` à **Tokyo**, puis un jeton en lecture
    et écriture. Garder l'adresse (`libsql://…`) et le jeton.
 3. **Vercel** : importer le dépôt et remplir ces quatre variables, pour l'environnement **Production** :
