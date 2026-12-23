@@ -2,7 +2,11 @@
  * Contrôle chaque adresse proposée dans les tâches : `pnpm liens`.
  * Une page absente fait échouer la commande ; un site qui bloque les robots est signalé, à ouvrir à la main.
  */
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net'
 import { LIENS } from '../src/contenu/liens'
+
+// Par défaut, Node abandonne une connexion après 250 ms : trop court entre Taïwan et l'Europe.
+setDefaultAutoSelectFamilyAttemptTimeout(5_000)
 
 const NAVIGATEUR = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140 Safari/537.36'
 const FILTRES = [401, 403, 429, 503]
