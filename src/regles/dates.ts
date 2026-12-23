@@ -16,6 +16,10 @@ const versJour = (ms: number): Jour => new Date(ms).toISOString().slice(0, 10)
 /** L'heure du serveur, ou celle que fixent les tests et la démonstration. */
 const horloge = () => new Date(process.env.ROOTPATH_HORLOGE ?? Date.now())
 
+/** Un moment précis, pour ce qui se compte en heures. Le reste de l'application raisonne en jours. */
+export type Instant = Date
+export const instant = (): Instant => horloge()
+
 export function aujourdhui(fuseau: string, maintenant: Date = horloge()): Jour {
   const morceaux = new Intl.DateTimeFormat('en-US', {
     timeZone: fuseau,
@@ -35,6 +39,33 @@ export function fuseauOuDefaut(fuseau: string | undefined): string {
   } catch {
     return FUSEAU_PAR_DEFAUT
   }
+}
+
+/** Le jour d'une date de flux RSS, en temps universel. null si elle est illisible. */
+export function jourDePublication(texte: string): Jour | null {
+  const ms = Date.parse(texte)
+  return Number.isNaN(ms) ? null : versJour(ms)
+}
+
+const MOIS =
+  'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ')
+
+/** « 21 », « décembre », 2026 : le jour écrit en toutes lettres, ou null s'il n'existe pas. */
+export function jourEcrit(numero: number, mois: string, annee: number): Jour | null {
+  const rang = MOIS.indexOf(mois.toLowerCase()) + 1
+  const jour = `${annee}-${String(rang).padStart(2, '0')}-${String(numero).padStart(2, '0')}`
+  return rang > 0 && estUnJour(jour) ? jour : null
+}
+
+/** « il y a 12 min », « il y a 3 h » */
+export function depuis(moment: Instant, maintenant: Instant = horloge()): string {
+  const minutes = Math.floor((maintenant.getTime() - moment.getTime()) / 60_000)
+  if (minutes < 1) return "à l'instant"
+  if (minutes < 60) return `il y a ${minutes} min`
+  const heures = Math.floor(minutes / 60)
+  if (heures < 24) return `il y a ${heures} h`
+  const jours = Math.floor(heures / 24)
+  return `il y a ${jours} ${jours > 1 ? 'jours' : 'jour'}`
 }
 
 export const estUnJour = (texte: string): boolean =>
@@ -57,6 +88,9 @@ export const semaineAffichee = (jour: Jour): number =>
 
 export const joursDeLaSemaine = (semaine: number): Jour[] =>
   Array.from({ length: 7 }, (_, i) => ajouterJours(PREMIER_JOUR, (semaine - 1) * 7 + i))
+
+/** Le lundi de la semaine qui contient ce jour. */
+export const lundiDe = (jour: Jour): Jour => ajouterJours(jour, 1 - jourDeSemaine(jour))
 
 /** 1 = lundi, 7 = dimanche. */
 export const jourDeSemaine = (jour: Jour): number => (((ecart(PREMIER_JOUR, jour) % 7) + 7) % 7) + 1

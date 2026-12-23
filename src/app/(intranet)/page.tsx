@@ -9,14 +9,16 @@ import { Maitrise } from '@/composants/tableau/maitrise'
 import { Semaine } from '@/composants/tableau/semaine'
 import { Veille } from '@/composants/tableau/veille'
 import { lireEtat } from '@/donnees/lecture'
+import { preparerVeille } from '@/donnees/lecture-veille'
 import { dresserBilan } from '@/regles/bilan'
 
 export const metadata: Metadata = { title: 'Tableau de bord' }
 
 export default async function TableauDeBord() {
   await exigerSession()
-  const etat = await lireEtat()
-  const bilan = dresserBilan(etat, await jourActuel())
+  const aujourdhui = await jourActuel()
+  const [etat, veille] = await Promise.all([lireEtat(), preparerVeille(aujourdhui)])
+  const bilan = dresserBilan(etat, aujourdhui)
   const taches = etat.taches.filter((tache) => tache.semaine === bilan.semaine)
 
   return (
@@ -33,7 +35,7 @@ export default async function TableauDeBord() {
         </div>
         <div className="grid gap-5 max-sm:order-2 xl:gap-6">
           <Maitrise bilan={bilan} />
-          <Veille taches={taches} />
+          <Veille veille={veille} />
         </div>
         <div className="max-sm:order-3 xl:col-span-2">
           <Badges badges={bilan.badges} />

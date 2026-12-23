@@ -90,7 +90,7 @@ test('refuse une session ouverte avec un ancien mot de passe', async ({ context,
 
 test('refuse une action rejouée sans session', async ({ page, playwright, serveur }) => {
   await page.goto('/')
-  const envoi = page.waitForRequest((requete) => requete.method() === 'POST')
+  const envoi = page.waitForRequest((requete) => 'next-action' in requete.headers())
   await ligne(page, 'des identifiants en clair').getByLabel(/^Fait/).check()
   const requete = await envoi
   await expect(xp(page)).toHaveText('580 XP')

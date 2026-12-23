@@ -331,12 +331,12 @@ export const VEI_1: Module = {
     { titre: 'La méthode en 20 minutes' },
     {
       liste: [
-        '**5 min, choisir** : parcours le CERT-FR et le catalogue KEV. Prends une faille que tu peux comprendre.',
+        '**5 min, choisir** : ouvre la page Veille, qui rassemble le CERT-FR, la CISA et PortSwigger. Prends une faille que tu peux comprendre.',
         "**10 min, lire à la source** : l'avis de l'éditeur, puis la fiche CVE. Les articles de presse exagèrent ou se trompent.",
-        '**5 min, écrire** : cinq lignes, sans copier-coller.',
+        '**5 min, écrire** : cinq lignes avec le bouton « Résumer », sans copier-coller.',
       ],
     },
-    'Au CERT-FR, une **alerte** signale un danger immédiat. Un **avis** annonce des failles et leurs correctifs, sans la même urgence.',
+    "Au CERT-FR, une **alerte** signale un danger immédiat. Un **avis** porte sur une faille à risque significatif : depuis le 17 décembre 2026, il n'en publie plus pour les autres. Les deux sont corrigés quand la situation change : regarde la date de mise à jour.",
     { titre: 'Les cinq lignes' },
     {
       code: `1. Quoi       CVE-2021-44228, « Log4Shell », dans la bibliothèque Java Log4j 2.
@@ -416,7 +416,7 @@ export const VEI_1: Module = {
         'Une faille réservée aux administrations',
         'Une mise à jour facultative',
       ],
-      "L'avis informe d'un correctif. L'alerte demande d'agir vite, souvent parce que la faille est exploitée.",
+      "L'avis porte sur une faille à risque significatif. L'alerte demande d'agir tout de suite, souvent parce que la faille est exploitée.",
     ),
     q(
       'Que mesure EPSS ?',

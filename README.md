@@ -7,6 +7,7 @@ Il ne lance aucun lab : il dit quoi faire aujourd'hui, garde la trace et renvoie
 - **Parcours** : l'arbre des compétences, notées de 0 à 3. Le niveau 3 demande une preuve.
 - **Leçons et quiz** : une leçon courte par compétence, et un quiz qui valide les révisions. 15 écrites sur 47.
 - **Progression** et **Badges** : courbe, heures, pratique, XP, 23 badges et les certifications, PT1 en tête.
+- **Veille** : l'essentiel du CERT-FR, de la CISA et de PortSwigger, et tes résumés en cinq lignes.
 - **Tâches** : le programme de l'année, à cocher (« fait », « appris »), modifier ou reporter.
 
 La conception et les règles (XP, série, révisions) sont dans [docs/superpowers/specs](docs/superpowers/specs).
@@ -66,6 +67,11 @@ La commande agit sur la base de `.env.local`. Pour viser celle en ligne, mettre 
 Site et base sont à Tokyo, près de Taïwan. Depuis Paris, tout marche, avec environ un quart de seconde de plus par action.
 Pour les rapprocher : exporter, créer une base Turso à Francfort, `pnpm migrer` puis `pnpm restaurer` dessus, changer les deux
 variables `TURSO_…` dans Vercel, et remplacer `hnd1` par `fra1` dans `vercel.json`.
+
+### La veille
+
+Le site va chercher les titres tout seul quand on l'ouvre, au plus toutes les 3 heures. Rien à régler. Les sources sont dans
+`src/contenu/flux.ts`. Si l'une change d'adresse ou bloque Vercel, la page Veille le dit et les autres continuent.
 
 ## Développement
 

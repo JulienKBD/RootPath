@@ -41,16 +41,45 @@ const schemaTache = z.object({
   lien: facultatif(adresse),
 })
 
+const LIGNE_MAX = 400
+
+const ligne = z
+  .string()
+  .trim()
+  .min(1, 'Complète cette ligne.')
+  .max(LIGNE_MAX, `Une ligne ne peut pas dépasser ${LIGNE_MAX} caractères.`)
+
+const schemaResume = z.object({
+  titre: z
+    .string()
+    .trim()
+    .min(1, 'Donne un titre à ce résumé.')
+    .max(TITRE_MAX, `Le titre ne peut pas dépasser ${TITRE_MAX} caractères.`),
+  lien: facultatif(adresse),
+  quoi: ligne,
+  comment: ligne,
+  impact: ligne,
+  qui: ligne,
+  queFaire: ligne,
+})
+
+export type SaisieResume = z.infer<typeof schemaResume>
+export type ErreursResume = Partial<Record<keyof SaisieResume, string>>
+
 export type SaisieTache = z.infer<typeof schemaTache>
 export type ErreursTache = Partial<Record<keyof SaisieTache, string>>
 
-export function lireSaisieTache(
-  formulaire: FormData,
-): { saisie: SaisieTache; erreurs?: undefined } | { saisie?: undefined; erreurs: ErreursTache } {
-  const lu = schemaTache.safeParse(Object.fromEntries(formulaire))
+type Lecture<T> =
+  | { saisie: T; erreurs?: undefined }
+  | { saisie?: undefined; erreurs: Partial<Record<keyof T, string>> }
+
+function lire<T>(schema: z.ZodType<T>, formulaire: FormData): Lecture<T> {
+  const lu = schema.safeParse(Object.fromEntries(formulaire))
   if (lu.success) return { saisie: lu.data }
-  const erreurs: ErreursTache = {}
-  for (const { path, message } of lu.error.issues)
-    erreurs[path[0] as keyof SaisieTache] ??= message
+  const erreurs: Partial<Record<keyof T, string>> = {}
+  for (const { path, message } of lu.error.issues) erreurs[path[0] as keyof T] ??= message
   return { erreurs }
 }
+
+export const lireSaisieTache = (formulaire: FormData) => lire(schemaTache, formulaire)
+export const lireSaisieResume = (formulaire: FormData) => lire(schemaResume, formulaire)

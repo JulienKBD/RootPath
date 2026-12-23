@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, use, useCallback, useId, useMemo, useState } from 'react'
+import { createContext, use, useCallback, useMemo, useState } from 'react'
 import { BRANCHES, competence } from '@/contenu/competences'
 import { GENRES } from '@/contenu/genres'
 import { enregistrerTache, reporterTache, supprimerTache } from '@/donnees/actions'
@@ -8,6 +8,7 @@ import type { ErreursTache } from '@/donnees/saisie'
 import type { Tache } from '@/prisma/client'
 import { intervalle, NB_SEMAINES } from '@/regles/dates'
 import { useAction } from '../action'
+import { Champ } from '../champ'
 import { Icone } from '../icones'
 import { Panneau } from '../panneau'
 
@@ -56,39 +57,6 @@ export function BoutonModifier({ tache }: { tache: Tache }) {
       <Icone nom="crayon" />
       <span className="sr-only">Modifier : {tache.titre}</span>
     </button>
-  )
-}
-
-function Champ({
-  libelle,
-  erreur,
-  children,
-}: {
-  libelle: string
-  erreur?: string
-  children: (attributs: {
-    id: string
-    'aria-invalid': boolean
-    'aria-describedby': string | undefined
-  }) => React.ReactNode
-}) {
-  const id = useId()
-  return (
-    <div className="grid content-start gap-1.5">
-      <label htmlFor={id} className="text-[0.9375rem] text-doux">
-        {libelle}
-      </label>
-      {children({
-        id,
-        'aria-invalid': erreur !== undefined,
-        'aria-describedby': erreur ? `${id}-erreur` : undefined,
-      })}
-      {erreur && (
-        <p id={`${id}-erreur`} className="text-sm text-rouge">
-          {erreur}
-        </p>
-      )}
-    </div>
   )
 }
 

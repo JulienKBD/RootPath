@@ -14,6 +14,7 @@ const PAGES: { chemin: string; nom: string; court: string; icone: NomIcone }[] =
   { chemin: '/taches', nom: 'Tâches', court: 'Tâches', icone: 'agenda' },
   { chemin: '/progression', nom: 'Progression', court: 'Progression', icone: 'courbe' },
   { chemin: '/badges', nom: 'Badges et certifs', court: 'Badges', icone: 'medaille' },
+  { chemin: '/veille', nom: 'Veille', court: 'Veille', icone: 'flux' },
 ]
 
 /** Sur téléphone, trois pages sous le pouce. Les autres sont dans « Plus », avec les réglages. */

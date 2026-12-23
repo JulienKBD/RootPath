@@ -70,6 +70,48 @@ model Certification {
   preuve    String
 }
 
+/// Titre repéré par la veille. Jamais l'article : un titre, un court résumé et un lien. Effacé après 60 jours.
+model Article {
+  id       Int     @id @default(autoincrement())
+  lien     String  @unique
+  /// certfr, cisa ou portswigger
+  source   String
+  /// alerte, exploitee, menace, actualite, recherche ou avis
+  genre    String
+  titre    String
+  resume   String
+  publieLe String
+  majLe    String?
+  /// Empreinte du texte d'origine, pour repérer une mise à jour
+  marque   String
+  luLe     String?
+
+  @@index([publieLe])
+}
+
+/// Dernier passage sur chaque source de veille.
+model Flux {
+  source   String    @id
+  essayeLe DateTime
+  reussiLe DateTime?
+  erreur   String?
+}
+
+/// Vulnérabilité résumée en cinq lignes. Garde son propre titre : l'article d'origine finit par être effacé.
+model Resume {
+  id       Int     @id @default(autoincrement())
+  titre    String
+  lien     String?
+  ecritLe  String
+  quoi     String
+  comment  String
+  impact   String
+  qui      String
+  queFaire String
+
+  @@index([ecritLe])
+}
+
 /// Sessions fermées avec « Se déconnecter ». Gardées pour toujours : un cookie copié peut être prolongé sans fin.
 model SessionFermee {
   id String   @id

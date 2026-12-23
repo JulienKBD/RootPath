@@ -34,6 +34,14 @@ export function LigneTache({ tache, niveau, aOuvrir = false, children }: Props) 
           <span>
             {genre} de {duree(minutes)}
           </span>
+          {tache.genre === 'veille' && (
+            <Link
+              href="/veille"
+              className="inline-flex min-h-6 items-center underline decoration-trait-fort underline-offset-4 hover:text-texte"
+            >
+              Ouvrir la veille
+            </Link>
+          )}
           {lecon && !aOuvrir && (
             <Link
               href={lecon}
@@ -42,7 +50,7 @@ export function LigneTache({ tache, niveau, aOuvrir = false, children }: Props) 
               Lire la leçon
             </Link>
           )}
-          {lien && (!aOuvrir || lecon) && (
+          {lien && tache.genre !== 'veille' && (!aOuvrir || lecon) && (
             <a
               href={lien}
               target="_blank"

@@ -11,12 +11,19 @@ import { XP } from '@/regles/xp'
 import { Refus } from './base'
 import * as competences from './competences'
 import * as etapes from './etapes'
-import { lireSaisieTache, type ErreursTache } from './saisie'
+import * as resumes from './resumes'
+import {
+  lireSaisieResume,
+  lireSaisieTache,
+  type ErreursResume,
+  type ErreursTache,
+} from './saisie'
 import * as taches from './taches'
+import * as veille from './veille'
 
 export type Reponse =
   | { ok: true; message?: string }
-  | { ok: false; erreur: string; erreurs?: ErreursTache }
+  | { ok: false; erreur: string; erreurs?: ErreursTache & ErreursResume }
 
 // Les arguments d'une action viennent du navigateur : TypeScript ne les garantit pas.
 const numero = z.number().int().positive()
@@ -148,6 +155,46 @@ export const marquerCertification = async (
     const jour = z.string().max(10).nullable().parse(obtenueLe)
     await etapes.marquerCertification(code.parse(id), jour, preuve.parse(texte), le)
     return jour ? 'Certification enregistrée. Bravo !' : 'Certification retirée.'
+  })
+
+export const basculerLu = async (id: number, lu: boolean) =>
+  agir(async (le) => {
+    if (booleen.parse(lu)) await veille.marquerLus([numero.parse(id)], le)
+    else await veille.remettreALire(numero.parse(id))
+    return undefined
+  })
+
+export const toutMarquerLu = async (ids: number[]) =>
+  agir(async (le) => {
+    await veille.marquerLus(z.array(numero).max(500).parse(ids), le)
+    return 'Tout est marqué comme lu.'
+  })
+
+export async function enregistrerResume(
+  id: number | null,
+  article: number | null,
+  formulaire: FormData,
+): Promise<Reponse> {
+  await exigerSession()
+  const { saisie, erreurs } = lireSaisieResume(formulaire)
+  if (erreurs) return { ok: false, erreur: 'Complète les lignes signalées.', erreurs }
+  return agir(async (le) => {
+    const { tacheCochee } = await resumes.enregistrerResume(
+      numero.nullable().parse(id),
+      saisie,
+      numero.nullable().parse(article),
+      le,
+    )
+    return tacheCochee
+      ? `Résumé enregistré, veille de la semaine faite : +${XP.tache} XP`
+      : 'Résumé enregistré.'
+  })
+}
+
+export const supprimerResume = async (id: number) =>
+  agir(async () => {
+    await resumes.supprimerResume(numero.parse(id))
+    return 'Résumé supprimé.'
   })
 
 export async function seDeconnecter(): Promise<void> {

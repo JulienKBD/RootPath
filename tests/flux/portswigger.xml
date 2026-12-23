@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <lastBuildDate>Wed, 23 Dec 2026 13:23:55 GMT</lastBuildDate>
+    <title><![CDATA[PortSwigger Research]]></title>
+    <description><![CDATA[]]></description>
+    <link>https://portswigger.net/research</link>
+    <image>
+      <url>https://portswigger.net/research/rss/icon</url>
+      <title><![CDATA[PortSwigger Research]]></title>
+      <link>https://portswigger.net/research</link>
+    </image>
+    <language><![CDATA[en-gb]]></language>
+    <atom:link href="https://portswigger.net/research/rss" rel="self" type="application/rss+xml" />
+    <item>
+      <guid isPermaLink="false">xss-golfing-with-ai</guid>
+      <pubDate>Tue, 22 Dec 2026 13:55:03 GMT</pubDate>
+      <title><![CDATA[XSS golfing with AI]]></title>
+      <description><![CDATA[In this post, I'll show you how I used AI to find new ways to call functions with arguments but without parentheses, then golfed the results down hole by hole. We'll start with a 127 character vector ]]></description>
+      <link>https://portswigger.net/research/xss-golfing-with-ai</link>
+      <media:thumbnail url="https://portswigger.net/cms/images/16/d4/68ab-twittercard-xss-golf-twitter.png" />
+    </item>
+<item>
+      <guid isPermaLink="false">response-header-injection</guid>
+      <pubDate>Thu, 17 Dec 2026 13:56:31 GMT</pubDate>
+      <title><![CDATA[What damage can you do with response header injection?]]></title>
+      <description><![CDATA[A response header injection is often written off as a low-impact bug. In this post I'll show how a single injected header can silently exfiltrate secrets, poison the browser cache, fix sessions, plant]]></description>
+      <link>https://portswigger.net/research/response-header-injection</link>
+      <media:thumbnail url="https://portswigger.net/cms/images/90/af/0ba2-twittercard-response-header-injection-twitter.png" />
+    </item>
+<item>
+      <guid isPermaLink="false">concealing-payloads-in-url-credentials</guid>
+      <pubDate>Wed, 23 Oct 2024 12:59:05 GMT</pubDate>
+      <title><![CDATA[Concealing payloads in URL credentials]]></title>
+      <description><![CDATA[Last year Johan Carlsson discovered you could conceal payloads inside the credentials part of the URL . This was fascinating to me especially because the payload is not actually visible in the URL in ]]></description>
+      <link>https://portswigger.net/research/concealing-payloads-in-url-credentials</link>
+      <media:thumbnail url="https://portswigger.net/cms/images/a1/af/aea1-twittercard-twitter.png" />
+    </item>
+</channel></rss>

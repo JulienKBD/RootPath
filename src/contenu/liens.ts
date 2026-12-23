@@ -152,9 +152,6 @@ export const LIENS = {
 
 export type CleLien = keyof typeof LIENS
 
-/** Sources de la page Veille, en attendant les titres automatiques (étape 4). */
-export const SOURCES_VEILLE = [LIENS.certfr, LIENS.cisa, LIENS.psRecherche]
-
 const nomParHote = new Map(Object.values(LIENS).map(({ nom, url }) => [new URL(url).host, nom]))
 const nomParUrl = new Map<string, string>(Object.values(LIENS).map(({ nom, url }) => [url, nom]))
 

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test as base, expect, type Page } from '@playwright/test'
 import { MODELES } from './avant'
+import { ouvrirFlux, type FauxFlux } from './flux'
 import { cookieDeSession, lancer, type Serveur } from './serveur'
 
 export type Options = {
@@ -18,6 +19,8 @@ export type Options = {
 }
 
 type Outils = {
+  /** Les flux de veille servis au site : aucun test ne touche les vrais. */
+  flux: FauxFlux
   fichier: string
   serveur: Serveur
   /** Le même site un autre jour, sur la même base. */
@@ -39,17 +42,26 @@ export const test = base.extend<Options & Outils>({
     rmSync(dossier, { recursive: true, force: true })
   },
 
-  serveur: async ({ fichier, horloge, reglages }, utiliser, info) => {
-    const serveur = await lancer(fichier, 4100 + info.parallelIndex, horloge, reglages)
+  flux: async ({}, utiliser, info) => {
+    const flux = await ouvrirFlux(4500 + info.parallelIndex)
+    await utiliser(flux)
+    await flux.fermer()
+  },
+
+  serveur: async ({ fichier, horloge, reglages, flux }, utiliser, info) => {
+    const serveur = await lancer(fichier, 4100 + info.parallelIndex, horloge, {
+      ROOTPATH_FLUX: flux.adresse,
+      ...reglages,
+    })
     await utiliser(serveur)
     await serveur.arreter()
   },
 
-  unAutreJour: async ({ fichier, page }, utiliser, info) => {
+  unAutreJour: async ({ fichier, page, flux }, utiliser, info) => {
     const ouverts: Serveur[] = []
     await utiliser(async (horloge) => {
       const port = 4200 + info.parallelIndex * 10 + ouverts.length
-      const serveur = await lancer(fichier, port, horloge)
+      const serveur = await lancer(fichier, port, horloge, { ROOTPATH_FLUX: flux.adresse })
       ouverts.push(serveur)
       return serveur
     })
