@@ -58,6 +58,15 @@ test.describe('sans session', () => {
   })
 })
 
+test.describe('réglage oublié', () => {
+  test.use({ connecte: false, reglages: { AUTH_SECRET: '', MOT_DE_PASSE_HACHE: '' } })
+  test('dit quoi faire au lieu de refuser le bon mot de passe', async ({ page }) => {
+    await page.goto('/connexion')
+    await expect(page.getByText(/MOT_DE_PASSE_HACHE et AUTH_SECRET/)).toBeVisible()
+    await expect(page.getByLabel('Mot de passe')).toHaveCount(0)
+  })
+})
+
 test('envoie une politique de contenu stricte et des en-têtes de sécurité', async ({ request }) => {
   const entetes = (await request.get('/connexion', { maxRedirects: 0 })).headers()
   const csp = entetes['content-security-policy'] ?? ''

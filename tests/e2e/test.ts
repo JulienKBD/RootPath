@@ -13,6 +13,8 @@ export type Options = {
   connecte: boolean
   /** Erreurs de console attendues, quand le test provoque une panne. */
   erreursPermises: RegExp | null
+  /** Variables d'environnement à changer pour ce test. */
+  reglages: Record<string, string>
 }
 
 type Outils = {
@@ -27,6 +29,7 @@ export const test = base.extend<Options & Outils>({
   donnees: ['demo', { option: true }],
   connecte: [true, { option: true }],
   erreursPermises: [null, { option: true }],
+  reglages: [{}, { option: true }],
 
   fichier: async ({ donnees }, utiliser) => {
     const dossier = mkdtempSync(join(tmpdir(), 'rootpath-e2e-'))
@@ -36,8 +39,8 @@ export const test = base.extend<Options & Outils>({
     rmSync(dossier, { recursive: true, force: true })
   },
 
-  serveur: async ({ fichier, horloge }, utiliser, info) => {
-    const serveur = await lancer(fichier, 4100 + info.parallelIndex, horloge)
+  serveur: async ({ fichier, horloge, reglages }, utiliser, info) => {
+    const serveur = await lancer(fichier, 4100 + info.parallelIndex, horloge, reglages)
     await utiliser(serveur)
     await serveur.arreter()
   },

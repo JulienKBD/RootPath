@@ -12,7 +12,12 @@ const EMPREINTE =
 export type Serveur = { adresse: string; arreter: () => Promise<void> }
 
 /** Un serveur de production par test, sur sa propre base : ils tournent en parallèle sans se gêner. */
-export async function lancer(base: string, port: number, horloge: string): Promise<Serveur> {
+export async function lancer(
+  base: string,
+  port: number,
+  horloge: string,
+  reglages: Record<string, string> = {},
+): Promise<Serveur> {
   const enfant = spawn(
     process.execPath,
     ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)],
@@ -24,6 +29,7 @@ export async function lancer(base: string, port: number, horloge: string): Promi
         ROOTPATH_HORLOGE: horloge,
         AUTH_SECRET: SECRET,
         MOT_DE_PASSE_HACHE: EMPREINTE,
+        ...reglages,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     },

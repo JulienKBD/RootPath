@@ -40,8 +40,8 @@ async function agir(travail: (le: Jour) => Promise<string | undefined>): Promise
 
 export const marquerFait = async (id: number, fait: boolean) =>
   agir(async (le) => {
-    await taches.marquerFait(numero.parse(id), booleen.parse(fait), le)
-    if (fait) return `+${XP.tache} XP`
+    const change = await taches.marquerFait(numero.parse(id), booleen.parse(fait), le)
+    if (fait) return change ? `+${XP.tache} XP` : 'Déjà cochée sur un autre appareil.'
   })
 
 export const marquerAppris = async (id: number, appris: boolean) =>

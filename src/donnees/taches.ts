@@ -13,11 +13,12 @@ async function lire(id: number) {
   return tache
 }
 
-export async function marquerFait(id: number, fait: boolean, le: Jour): Promise<void> {
+/** Renvoie faux si rien n'a changé : cochée sur un autre appareil, la première date reste la bonne. */
+export async function marquerFait(id: number, fait: boolean, le: Jour): Promise<boolean> {
   const { faitLe } = await lire(id)
-  // Déjà coché ailleurs : la première date reste la bonne.
-  if (fait === Boolean(faitLe)) return
+  if (fait === Boolean(faitLe)) return false
   await base.tache.update({ where: { id }, data: { faitLe: fait ? le : null } })
+  return true
 }
 
 /** Renvoie le code de la compétence si une première révision vient d'être programmée. */

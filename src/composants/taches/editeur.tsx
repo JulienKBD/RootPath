@@ -126,7 +126,7 @@ function Formulaire({ tache, semaine, fermer }: Cible & { fermer: () => void }) 
               className="champ"
               defaultValue={tache?.titre}
               autoComplete="off"
-              autoFocus={!tache}
+              data-premier={tache ? undefined : ''}
             />
           )}
         </Champ>

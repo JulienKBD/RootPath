@@ -120,8 +120,10 @@ test('ne compte qu’une fois la tâche cochée sur deux appareils', async ({ co
   await telephone.goto('/')
   await ligne(page, JEUDI).getByLabel(/^Fait/).check()
   await expect(xp(page)).toHaveText('580 XP')
+  await prete(telephone)
   await ligne(telephone, JEUDI).getByLabel(/^Fait/).check()
   await expect(xp(telephone)).toHaveText('580 XP')
+  await expect(telephone.getByText('Déjà cochée sur un autre appareil.')).toBeVisible()
 })
 
 test('met en avant la séance du jour', async ({ page, unAutreJour }) => {
