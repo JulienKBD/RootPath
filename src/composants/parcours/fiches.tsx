@@ -88,7 +88,7 @@ function Explication({ fiche, aujourdhui }: { fiche: Fiche; aujourdhui: Jour }) 
 }
 
 function Contenu({ fiche, aujourdhui }: { fiche: Fiche; aujourdhui: Jour }) {
-  const { code, titre, critere, exerciceLe, confirmeeLe, taches, historique } = fiche
+  const { code, titre, critere, exerciceLe, confirmeeLe, taches, journal, historique } = fiche
   return (
     <>
       <p className="etiquette pt-2">{code}</p>
@@ -167,6 +167,26 @@ function Contenu({ fiche, aujourdhui }: { fiche: Fiche; aujourdhui: Jour }) {
           </ul>
         </>
       )}
+
+      <Titre>Journal</Titre>
+      {journal.length > 0 && (
+        <ul className="mt-2">
+          {journal.map(({ id, titre, etat }) => (
+            <li key={id}>
+              <Link
+                href={`/journal?c=${code}#note-${id}`}
+                className="-mx-2 flex min-h-11 items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-[0.9375rem] leading-snug hover:bg-creux"
+              >
+                <span className="min-w-0 wrap-anywhere">{insecables(titre)}</span>
+                <span className="etiquette shrink-0">{etat}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link href={`/journal/ecrire?c=${code}`} className="lien mt-2 inline-block py-1.5">
+        Noter un blocage
+      </Link>
 
       {historique.length > 0 && (
         <>

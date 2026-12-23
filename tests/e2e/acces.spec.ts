@@ -38,7 +38,14 @@ test.describe('sans session', () => {
   })
 
   test('ferme les pages et les données', async ({ request }) => {
-    for (const chemin of ['/', '/parcours', '/taches', '/api/export']) {
+    for (const chemin of [
+      '/',
+      '/parcours',
+      '/taches',
+      '/journal',
+      '/journal/ecrire',
+      '/api/export',
+    ]) {
       const reponse = await request.get(chemin, { maxRedirects: 0 })
       expect(reponse.status(), chemin).toBe(307)
       expect(reponse.headers().location, chemin).toContain('/connexion')
@@ -82,6 +89,24 @@ test('envoie une politique de contenu stricte et des en-têtes de sécurité', a
   expect(csp).not.toMatch(/unsafe-(inline|eval)/)
 })
 
+test.describe('avant que la page réponde', () => {
+  // Sans JavaScript : c'est ce que fait le navigateur tant que la page charge, sur un réseau lent.
+  test.use({ javaScriptEnabled: false })
+  test('un texte privé ne part pas dans l’adresse', async ({ page }) => {
+    for (const [chemin, champ] of [
+      ['/journal/ecrire', 'Sur quoi'],
+      ['/veille/resumer', 'Titre'],
+    ] as const) {
+      await page.goto(chemin)
+      await page.getByLabel(champ).fill('Un texte privé')
+      await page.keyboard.press('Enter')
+      await expect(page.getByRole('button', { name: 'Enregistrer' })).toBeDisabled()
+      await expect(page).toHaveURL(chemin)
+      await expect(page.getByLabel(champ)).toHaveValue('Un texte privé')
+    }
+  })
+})
+
 test('refuse une session ouverte avec un ancien mot de passe', async ({ context, page }) => {
   await context.addCookies([await cookieDeSession('scrypt:un-ancien-mot-de-passe')])
   await page.goto('/')
@@ -115,7 +140,8 @@ test('renvoie à la connexion quand la session a expiré pendant qu’on coche',
   context,
   page,
 }) => {
-  await page.goto('/')
+  // Réseau au repos : une réponse encore en route remettrait le cookie.
+  await page.goto('/', { waitUntil: 'networkidle' })
   await context.clearCookies({ name: 'authjs.session-token' })
   await ligne(page, 'des identifiants en clair').getByLabel(/^Fait/).check()
   await expect(page).toHaveURL('/connexion')

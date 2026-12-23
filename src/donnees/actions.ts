@@ -11,10 +11,14 @@ import { XP } from '@/regles/xp'
 import { Refus } from './base'
 import * as competences from './competences'
 import * as etapes from './etapes'
+import * as journal from './journal'
 import * as resumes from './resumes'
 import {
+  lireSaisieNote,
   lireSaisieResume,
   lireSaisieTache,
+  lireSolution,
+  type ErreursNote,
   type ErreursResume,
   type ErreursTache,
 } from './saisie'
@@ -23,7 +27,7 @@ import * as veille from './veille'
 
 export type Reponse =
   | { ok: true; message?: string }
-  | { ok: false; erreur: string; erreurs?: ErreursTache & ErreursResume }
+  | { ok: false; erreur: string; erreurs?: ErreursTache & ErreursResume & ErreursNote }
 
 // Les arguments d'une action viennent du navigateur : TypeScript ne les garantit pas.
 const numero = z.number().int().positive()
@@ -131,7 +135,9 @@ export const repondreRevision = async (cible: string, reussi: boolean) =>
 export const repondreExercice = async (cible: string, reussi: boolean) =>
   agir(async (le) => {
     await competences.repondreExercice(code.parse(cible), booleen.parse(reussi), le)
-    return reussi ? `${cible} : niveau 3 confirmé.` : `${cible} repasse au niveau 2, à retravailler.`
+    return reussi
+      ? `${cible} : niveau 3 confirmé.`
+      : `${cible} repasse au niveau 2, à retravailler.`
   })
 
 export const marquerJalon = async (phase: string, atteint: boolean) =>
@@ -195,6 +201,34 @@ export const supprimerResume = async (id: number) =>
   agir(async () => {
     await resumes.supprimerResume(numero.parse(id))
     return 'Résumé supprimé.'
+  })
+
+export async function enregistrerNote(id: number | null, formulaire: FormData): Promise<Reponse> {
+  await exigerSession()
+  const { saisie, erreurs } = lireSaisieNote(formulaire)
+  if (erreurs) return { ok: false, erreur: 'Vérifie les champs signalés.', erreurs }
+  return agir(async (le) => {
+    await journal.enregistrerNote(numero.nullable().parse(id), saisie, le)
+    if (id !== null) return 'Journal mis à jour.'
+    if (saisie.genre === 'note') return 'Note enregistrée.'
+    return saisie.solution ? 'Blocage noté, avec sa solution.' : 'Blocage noté.'
+  })
+}
+
+export async function resoudreBlocage(id: number, formulaire: FormData): Promise<Reponse> {
+  await exigerSession()
+  const { saisie, erreurs } = lireSolution(formulaire)
+  if (erreurs) return { ok: false, erreur: 'Écris ce qui a débloqué, même en une ligne.', erreurs }
+  return agir(async (le) => {
+    await journal.resoudre(numero.parse(id), saisie.solution, le)
+    return 'Résolu. La solution est dans ton journal.'
+  })
+}
+
+export const supprimerNote = async (id: number) =>
+  agir(async () => {
+    await journal.supprimerNote(numero.parse(id))
+    return 'Supprimé du journal.'
   })
 
 export async function seDeconnecter(): Promise<void> {

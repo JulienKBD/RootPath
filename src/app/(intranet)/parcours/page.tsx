@@ -7,6 +7,7 @@ import { Phase, Transversales } from '@/composants/parcours/phase'
 import { Signal } from '@/composants/signal'
 import { TOUS_LES_CODES } from '@/contenu/competences'
 import { PHASES } from '@/contenu/phases'
+import { lireNotes } from '@/donnees/journal'
 import { lireEtat } from '@/donnees/lecture'
 import { dresserBilan } from '@/regles/bilan'
 import { dresserFiches } from '@/regles/fiche'
@@ -17,7 +18,7 @@ const LEGENDE = ['Pas vu', 'Compris', 'Fait avec un guide', 'Fait seul, avec une
 
 export default async function Parcours() {
   await exigerSession()
-  const etat = await lireEtat()
+  const [etat, notes] = await Promise.all([lireEtat(), lireNotes()])
   const aujourdhui = await jourActuel()
   const bilan = dresserBilan(etat, aujourdhui)
 
@@ -64,7 +65,7 @@ export default async function Parcours() {
         ))}
         <Transversales etat={etat} bilan={bilan} />
       </div>
-      <Fiches fiches={dresserFiches(etat)} aujourdhui={aujourdhui} />
+      <Fiches fiches={dresserFiches(etat, notes)} aujourdhui={aujourdhui} />
     </FicheOuverte>
   )
 }

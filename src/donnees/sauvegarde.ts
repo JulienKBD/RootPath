@@ -2,12 +2,12 @@ import 'server-only'
 import { z } from 'zod'
 import { base, Refus } from './base'
 
-const VERSION = 3
+const VERSION = 4
 const jour = z.string()
 
 const schema = z.object({
-  // 1 : avant les certifications. 2 : avant les résumés de veille.
-  version: z.union([z.literal(1), z.literal(2), z.literal(VERSION)]),
+  // 1 : avant les certifications. 2 : avant les résumés de veille. 3 : avant le journal.
+  version: z.literal([1, 2, 3, VERSION]),
   taches: z.array(
     z.object({
       id: z.number().int(),
@@ -57,29 +57,56 @@ const schema = z.object({
       }),
     )
     .default([]),
+  notes: z
+    .array(
+      z.object({
+        id: z.number().int(),
+        genre: z.string(),
+        titre: z.string(),
+        competence: z.string().nullable(),
+        ecritLe: jour,
+        texte: z.string(),
+        essaye: z.string().nullable(),
+        solution: z.string().nullable(),
+        resoluLe: jour.nullable(),
+      }),
+    )
+    .default([]),
 })
 
 export type Sauvegarde = z.infer<typeof schema>
 
 /** Toute la progression, dans un format lisible et indépendant de l'hébergeur. */
 export async function exporter(): Promise<Sauvegarde> {
-  const [taches, competences, releves, jalons, projets, certifications, resumes] = await base.$transaction([
-    base.tache.findMany({ orderBy: { id: 'asc' } }),
-    base.competence.findMany({ orderBy: { code: 'asc' } }),
-    base.releve.findMany({ orderBy: { id: 'asc' } }),
-    base.jalon.findMany({ orderBy: { phase: 'asc' } }),
-    base.projet.findMany({ orderBy: { id: 'asc' } }),
-    base.certification.findMany({ orderBy: { id: 'asc' } }),
-    base.resume.findMany({ orderBy: { id: 'asc' } }),
-  ])
-  return { version: VERSION, taches, competences, releves, jalons, projets, certifications, resumes }
+  const [taches, competences, releves, jalons, projets, certifications, resumes, notes] =
+    await base.$transaction([
+      base.tache.findMany({ orderBy: { id: 'asc' } }),
+      base.competence.findMany({ orderBy: { code: 'asc' } }),
+      base.releve.findMany({ orderBy: { id: 'asc' } }),
+      base.jalon.findMany({ orderBy: { phase: 'asc' } }),
+      base.projet.findMany({ orderBy: { id: 'asc' } }),
+      base.certification.findMany({ orderBy: { id: 'asc' } }),
+      base.resume.findMany({ orderBy: { id: 'asc' } }),
+      base.note.findMany({ orderBy: { id: 'asc' } }),
+    ])
+  return {
+    version: VERSION,
+    taches,
+    competences,
+    releves,
+    jalons,
+    projets,
+    certifications,
+    resumes,
+    notes,
+  }
 }
 
 /** Remplace tout le contenu de la base, en une seule fois : en cas d'échec, rien ne change. */
 export async function restaurer(contenu: unknown): Promise<Sauvegarde> {
   const lu = schema.safeParse(contenu)
   if (!lu.success) throw new Refus("Ce fichier n'est pas une sauvegarde de rootpath.")
-  const { taches, competences, releves, jalons, projets, certifications, resumes } = lu.data
+  const { taches, competences, releves, jalons, projets, certifications, resumes, notes } = lu.data
   await base.$transaction([
     base.tache.deleteMany(),
     base.competence.deleteMany(),
@@ -88,6 +115,7 @@ export async function restaurer(contenu: unknown): Promise<Sauvegarde> {
     base.projet.deleteMany(),
     base.certification.deleteMany(),
     base.resume.deleteMany(),
+    base.note.deleteMany(),
     base.tache.createMany({ data: taches }),
     base.competence.createMany({ data: competences }),
     base.releve.createMany({ data: releves }),
@@ -95,6 +123,7 @@ export async function restaurer(contenu: unknown): Promise<Sauvegarde> {
     base.projet.createMany({ data: projets }),
     base.certification.createMany({ data: certifications }),
     base.resume.createMany({ data: resumes }),
+    base.note.createMany({ data: notes }),
   ])
   return lu.data
 }

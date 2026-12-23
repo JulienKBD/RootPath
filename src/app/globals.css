@@ -126,6 +126,11 @@
     @apply min-h-11 w-full rounded-xl border border-trait-fort bg-fond px-3 text-base text-texte aria-invalid:border-rouge;
   }
 
+  /* Un champ de plusieurs lignes, qui grandit avec le texte. */
+  .champ.zone {
+    @apply field-sizing-content min-h-20 py-2.5 leading-relaxed;
+  }
+
   /* « Fait » et « Appris » : une vraie case, avec une zone de toucher large. */
   .pastille {
     @apply relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-trait px-3 text-[0.9375rem] text-doux select-none hover:border-trait-fort hover:text-texte;

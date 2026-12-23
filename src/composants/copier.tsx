@@ -1,7 +1,7 @@
 'use client'
 
-import { useAnnonce } from '../annonces'
-import { Icone } from '../icones'
+import { useAnnonce } from './annonces'
+import { Icone } from './icones'
 
 export function Copier({ texte }: { texte: string }) {
   const annoncer = useAnnonce()

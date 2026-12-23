@@ -77,7 +77,7 @@ describe('enregistrerResume', () => {
 it('sont dans la sauvegarde ; celles d’avant se relisent encore', async () => {
   await enregistrerResume(null, SAISIE, null, LE)
   const copie = JSON.parse(JSON.stringify(await exporter()))
-  expect(copie.version).toBe(3)
+  expect(copie.version).toBe(4)
   await base.resume.deleteMany()
   await restaurer(copie)
   expect(await base.resume.findFirstOrThrow()).toMatchObject(SAISIE)

@@ -15,17 +15,22 @@ const { base } = await import('../src/donnees/base')
 const { restaurer } = await import('../src/donnees/sauvegarde')
 const faites = await base.tache.count({ where: { faitLe: { not: null } } })
 const notees = await base.competence.count()
+const textes = (await base.note.count()) + (await base.resume.count())
 
-if ((faites > 0 || notees > 0) && accord !== '--remplacer') {
+if (faites + notees + textes > 0 && accord !== '--remplacer') {
   console.error(
-    `Cette base (${reglagesBase().url}) contient déjà ${faites} tâches faites et ${notees} compétences notées.\n` +
-      'Elles seraient effacées. Si c’est voulu, ajoute --remplacer à la fin de la commande.',
+    `Cette base (${reglagesBase().url}) contient déjà ${faites} tâches faites, ${notees} compétences notées et ${textes} textes du journal ou de la veille.\n` +
+      'Tout serait effacé. Si c’est voulu, ajoute --remplacer à la fin de la commande.',
   )
   process.exitCode = 1
 } else {
   try {
-    const { taches, competences } = await restaurer(JSON.parse(readFileSync(fichier, 'utf8')))
-    console.log(`Restauré : ${taches.length} tâches et ${competences.length} compétences.`)
+    const { taches, competences, notes, resumes } = await restaurer(
+      JSON.parse(readFileSync(fichier, 'utf8')),
+    )
+    console.log(
+      `Restauré : ${taches.length} tâches, ${competences.length} compétences et ${notes.length + resumes.length} textes.`,
+    )
   } catch (erreur) {
     // Fichier absent, illisible ou étranger : la base n'a pas été touchée.
     console.error(`Rien n'a été changé. ${erreur instanceof Error ? erreur.message : erreur}`)

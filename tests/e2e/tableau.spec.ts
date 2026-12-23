@@ -222,6 +222,7 @@ test('exporte toutes les données', async ({ page }) => {
       'certifications',
       'competences',
       'jalons',
+      'notes',
       'projets',
       'releves',
       'resumes',

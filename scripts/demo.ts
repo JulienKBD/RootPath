@@ -20,6 +20,7 @@ const { base } = await import('../src/donnees/base')
 const { demarrerRevision, noterCompetence, repondreRevision } =
   await import('../src/donnees/competences')
 const { marquerJalon } = await import('../src/donnees/etapes')
+const { enregistrerNote, resoudre } = await import('../src/donnees/journal')
 const { marquerAppris, marquerFait } = await import('../src/donnees/taches')
 
 const taches = await base.tache.findMany({ where: { semaine: { lte: 6 } }, orderBy: { id: 'asc' } })
@@ -63,6 +64,58 @@ await reviser('NET-1', '2027-02-01', 2)
 
 const lecon = taches.find((tache) => tache.semaine === 6 && tache.genre === 'lecon')!
 await marquerAppris(lecon.id, true, '2027-02-08')
+
+const journal = [
+  {
+    titre: 'Retrouver un fichier par son propriétaire',
+    competence: 'LIN-1',
+    texte: '`find / -user web` noie la réponse sous des centaines de « Permission denied ».',
+    essaye: '`sudo`, mais le but est de s’en passer.',
+    ecritLe: '2027-01-14',
+    solution: `Envoyer les erreurs ailleurs :
+\`\`\`bash
+find / -user web -type f 2>/dev/null
+\`\`\`
+\`2>\` redirige la sortie d'erreur, pas la sortie normale.`,
+    resoluLe: '2027-01-16',
+  },
+  {
+    titre: 'Un service refuse de démarrer',
+    competence: 'LIN-3',
+    texte: '`systemctl status nginx` dit « failed », sans raison.',
+    essaye: null,
+    ecritLe: '2027-01-21',
+    solution: '`journalctl -xeu nginx` : le port 80 était déjà pris. `ss -ltnp` montre par qui.',
+    resoluLe: '2027-01-21',
+  },
+  {
+    titre: 'Scanner ton labo avec Nmap',
+    competence: 'PEN-3',
+    texte: '`nmap -sV 192.168.56.10` dit « Host seems down », alors que la page s’ouvre.',
+    essaye: 'Redémarrer la cible. Changer de carte réseau.',
+    ecritLe: '2027-02-09',
+  },
+]
+for (const { ecritLe, solution, resoluLe, ...blocage } of journal) {
+  const id = await enregistrerNote(null, { ...blocage, genre: 'blocage', solution: null }, ecritLe)
+  if (solution) await resoudre(id, solution, resoluLe)
+}
+await enregistrerNote(
+  null,
+  {
+    genre: 'note',
+    titre: 'Toujours commencer un script par là',
+    competence: 'SCR-1',
+    texte: `\`\`\`bash
+#!/usr/bin/env bash
+set -euo pipefail
+\`\`\`
+Sans \`pipefail\`, une erreur au milieu d'un pipe passe inaperçue.`,
+    essaye: null,
+    solution: null,
+  },
+  '2027-02-01',
+)
 
 await base.$disconnect()
 console.log(`Base d'exemple prête : ${fichier}`)

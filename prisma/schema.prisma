@@ -112,6 +112,25 @@ model Resume {
   @@index([ecritLe])
 }
 
+/// Journal : un blocage, ou une note libre. Un blocage sans solution est ouvert.
+model Note {
+  id         Int     @id @default(autoincrement())
+  /// blocage ou note
+  genre      String
+  /// Sur quoi
+  titre      String
+  competence String?
+  ecritLe    String
+  /// Où ça coince, ou le texte de la note
+  texte      String
+  /// Déjà essayé
+  essaye     String?
+  /// Ce qui a débloqué
+  solution   String?
+  /// Jour de la première solution
+  resoluLe   String?
+}
+
 /// Sessions fermées avec « Se déconnecter ». Gardées pour toujours : un cookie copié peut être prolongé sans fin.
 model SessionFermee {
   id String   @id

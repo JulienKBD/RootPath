@@ -45,10 +45,7 @@ export async function noterCompetence(
 }
 
 /** Renvoie la révision telle qu'elle est après la règle. */
-async function appliquer(
-  code: string,
-  regle: (revision: Revision) => Revision,
-): Promise<Revision> {
+async function appliquer(code: string, regle: (revision: Revision) => Revision): Promise<Revision> {
   const ligne = await lire(code)
   const avant: Revision = {
     etape: (ligne?.etape ?? 0) as Etape,

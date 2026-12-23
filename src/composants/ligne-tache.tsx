@@ -26,7 +26,7 @@ export function LigneTache({ tache, niveau, aOuvrir = false, children }: Props) 
       ? `/modules/${competence}`
       : null
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+    <li className="@container flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <div className="min-w-0 flex-1 basis-60">
         <p className="leading-snug font-semibold wrap-anywhere">{insecables(titre)}</p>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-doux">
@@ -64,20 +64,32 @@ export function LigneTache({ tache, niveau, aOuvrir = false, children }: Props) 
           )}
         </div>
       </div>
-      <div className="flex items-center gap-2">
-        <Bascule
-          libelle="Fait"
-          description={titre}
-          actif={tache.faitLe !== null}
-          action={marquerFait.bind(null, id)}
-        />
-        <Bascule
-          libelle="Appris"
-          description={titre}
-          actif={tache.apprisLe !== null}
-          action={marquerAppris.bind(null, id)}
-        />
-        {children}
+      {/* Selon la place de la ligne, et non de l'écran : le lien est à côté des cases sous le titre, dessous à droite. */}
+      <div
+        className={`flex flex-wrap items-center @lg:flex-col @lg:items-end @lg:gap-y-1 ${children ? 'gap-x-2' : 'gap-x-4'}`}
+      >
+        <div className="flex items-center gap-2">
+          <Bascule
+            libelle="Fait"
+            description={titre}
+            actif={tache.faitLe !== null}
+            action={marquerFait.bind(null, id)}
+          />
+          <Bascule
+            libelle="Appris"
+            description={titre}
+            actif={tache.apprisLe !== null}
+            action={marquerAppris.bind(null, id)}
+          />
+          {children}
+        </div>
+        <Link
+          href={`/journal/ecrire?tache=${id}`}
+          className="lien inline-flex min-h-9 items-center text-sm @lg:min-h-6"
+        >
+          {insecables('Blocage ?')}
+          <span className="sr-only">Noter un blocage : {titre}</span>
+        </Link>
       </div>
       {lecon && aOuvrir && (
         <Link href={lecon} className="bouton bouton-vert w-full sm:w-auto">

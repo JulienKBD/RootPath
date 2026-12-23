@@ -6,4 +6,4 @@ src/prisma
 pnpm-lock.yaml
 playwright-report
 test-results
-donnees
+/donnees

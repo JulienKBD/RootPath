@@ -15,6 +15,7 @@ const PAGES: { chemin: string; nom: string; court: string; icone: NomIcone }[] =
   { chemin: '/progression', nom: 'Progression', court: 'Progression', icone: 'courbe' },
   { chemin: '/badges', nom: 'Badges et certifs', court: 'Badges', icone: 'medaille' },
   { chemin: '/veille', nom: 'Veille', court: 'Veille', icone: 'flux' },
+  { chemin: '/journal', nom: 'Journal', court: 'Journal', icone: 'carnet' },
 ]
 
 /** Sur téléphone, trois pages sous le pouce. Les autres sont dans « Plus », avec les réglages. */
@@ -115,7 +116,7 @@ export function Navigation({ theme }: { theme: Theme }) {
       <div
         id="plus"
         popover="auto"
-        className="inset-auto right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] w-64 rounded-2xl border border-trait bg-carte p-2 text-texte shadow-lg shadow-black/30 lg:hidden"
+        className="inset-auto right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] max-h-[calc(100dvh-5.5rem-env(safe-area-inset-bottom))] w-64 rounded-2xl border border-trait bg-carte p-2 text-texte shadow-lg shadow-black/30 lg:hidden"
       >
         <nav aria-label="Autres pages" className="mb-2 border-b border-trait pb-2">
           {SECONDAIRES.map((page) => (

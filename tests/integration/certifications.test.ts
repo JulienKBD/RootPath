@@ -37,7 +37,7 @@ it('se retire', async () => {
 it('est dans la sauvegarde, et une ancienne sauvegarde se relit encore', async () => {
   await marquerCertification('pt1', '2027-11-15', 'x', AUJOURDHUI)
   const copie = await exporter()
-  expect(copie.version).toBe(3)
+  expect(copie.version).toBe(4)
   await base.certification.deleteMany()
   await restaurer(JSON.parse(JSON.stringify(copie)))
   expect(await base.certification.count()).toBe(1)

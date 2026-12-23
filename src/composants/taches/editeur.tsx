@@ -1,7 +1,6 @@
 'use client'
 
 import { createContext, use, useCallback, useMemo, useState } from 'react'
-import { BRANCHES, competence } from '@/contenu/competences'
 import { GENRES } from '@/contenu/genres'
 import { enregistrerTache, reporterTache, supprimerTache } from '@/donnees/actions'
 import type { ErreursTache } from '@/donnees/saisie'
@@ -9,8 +8,10 @@ import type { Tache } from '@/prisma/client'
 import { intervalle, NB_SEMAINES } from '@/regles/dates'
 import { useAction } from '../action'
 import { Champ } from '../champ'
+import { ChoixCompetence } from '../choix-competence'
 import { Icone } from '../icones'
 import { Panneau } from '../panneau'
+import { Supprimer } from '../supprimer'
 
 const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
 
@@ -63,7 +64,6 @@ export function BoutonModifier({ tache }: { tache: Tache }) {
 function Formulaire({ tache, semaine, fermer }: Cible & { fermer: () => void }) {
   const [enCours, lancer] = useAction()
   const [erreurs, setErreurs] = useState<ErreursTache>({})
-  const [aConfirmer, setAConfirmer] = useState(false)
   const semaines = useMemo(() => Array.from({ length: NB_SEMAINES }, (_, i) => i + 1), [])
 
   // onSubmit et non action : React viderait les champs après une erreur.
@@ -77,10 +77,6 @@ function Formulaire({ tache, semaine, fermer }: Cible & { fermer: () => void }) 
         else setErreurs(reponse.erreurs ?? {})
       },
     )
-  }
-
-  const puisFermer = (reponse: { ok: boolean }) => {
-    if (reponse.ok) fermer()
   }
 
   return (
@@ -132,25 +128,7 @@ function Formulaire({ tache, semaine, fermer }: Cible & { fermer: () => void }) 
           </Champ>
         </div>
         <Champ libelle="Compétence visée" erreur={erreurs.competence}>
-          {(attributs) => (
-            <select
-              {...attributs}
-              name="competence"
-              className="champ"
-              defaultValue={tache?.competence ?? ''}
-            >
-              <option value="">Aucune</option>
-              {BRANCHES.map(({ id, nom, codes }) => (
-                <optgroup key={id} label={nom}>
-                  {codes.map((code) => (
-                    <option key={code} value={code}>
-                      {code}, {competence(code)!.titre}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          )}
+          {(attributs) => <ChoixCompetence {...attributs} depart={tache?.competence} />}
         </Champ>
         <Champ libelle="Semaine" erreur={erreurs.semaine}>
           {(attributs) => (
@@ -200,20 +178,17 @@ function Formulaire({ tache, semaine, fermer }: Cible & { fermer: () => void }) 
             <button
               className="bouton w-full"
               disabled={enCours}
-              onClick={() => lancer(() => reporterTache(tache.id), puisFermer)}
+              onClick={() =>
+                lancer(
+                  () => reporterTache(tache.id),
+                  (reponse) => reponse.ok && fermer(),
+                )
+              }
             >
               Reporter à la semaine suivante
             </button>
           )}
-          <button
-            className="bouton w-full border-rouge text-rouge"
-            disabled={enCours}
-            onClick={() =>
-              aConfirmer ? lancer(() => supprimerTache(tache.id), puisFermer) : setAConfirmer(true)
-            }
-          >
-            {aConfirmer ? 'Supprimer pour de bon' : 'Supprimer'}
-          </button>
+          <Supprimer action={() => supprimerTache(tache.id)} ensuite={fermer} className="w-full" />
         </div>
       )}
     </>

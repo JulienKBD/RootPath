@@ -1,7 +1,9 @@
 import { COMPETENCES } from '@/contenu/competences'
 import { aUneLecon } from '@/contenu/modules'
 import type { Etat } from '@/donnees/lecture'
+import type { Note } from '@/prisma/client'
 import type { Jour } from './dates'
+import { estOuvert, recentesDAbord } from './journal'
 import { AUCUNE_REVISION, exerciceDu, type Etape } from './revisions'
 
 /** Tout ce que montre le panneau d'une compétence. */
@@ -21,9 +23,11 @@ export type Fiche = {
   confirmeeLe: Jour | null
   historique: { niveau: number; le: Jour }[]
   taches: { id: number; titre: string; semaine: number; faite: boolean }[]
+  journal: { id: number; titre: string; etat: 'ouvert' | 'résolu' | 'note' }[]
 }
 
-export function dresserFiches(etat: Etat): Fiche[] {
+export function dresserFiches(etat: Etat, notes: readonly Note[]): Fiche[] {
+  const journal = notes.toSorted(recentesDAbord)
   return COMPETENCES.map(({ code, titre, critere }) => {
     const ligne = etat.competences[code]
     return {
@@ -45,6 +49,13 @@ export function dresserFiches(etat: Etat): Fiche[] {
       taches: etat.taches
         .filter((tache) => tache.competence === code)
         .map(({ id, titre, semaine, faitLe }) => ({ id, titre, semaine, faite: faitLe !== null })),
+      journal: journal
+        .filter((note) => note.competence === code)
+        .map((note) => ({
+          id: note.id,
+          titre: note.titre,
+          etat: note.genre === 'note' ? 'note' : estOuvert(note) ? 'ouvert' : 'résolu',
+        })),
     }
   })
 }

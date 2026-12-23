@@ -14,6 +14,10 @@ const PAGES = [
   '/veille?vue=tout',
   '/veille?vue=resumes',
   '/veille/resumer',
+  '/journal',
+  '/journal?c=LIN-1&q=find',
+  '/journal/ecrire',
+  '/journal/ecrire?genre=note',
   '/badges',
   '/modules/NET-1',
   '/modules/LIN-2',
@@ -91,6 +95,21 @@ test.describe('téléphone', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'clair')
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'clair')
+  })
+
+  test('garde le menu entier quand on le couche', async ({ page }) => {
+    await page.setViewportSize({ width: 640, height: 360 })
+    await page.goto('/')
+    const menu = page.getByRole('navigation', { name: 'Pages' })
+    await menu.getByRole('button', { name: 'Plus' }).tap()
+    const quitter = page.getByRole('button', { name: 'Se déconnecter' })
+    await quitter.scrollIntoViewIfNeeded()
+    await expect(quitter).toBeInViewport({ ratio: 1 })
+    const premiere = page.getByRole('link', { name: 'Progression' })
+    await premiere.scrollIntoViewIfNeeded()
+    await expect(premiere).toBeInViewport({ ratio: 1 })
+    await premiere.tap()
+    await expect(page).toHaveURL('/progression')
   })
 
   test('montre la journée avant tout le reste', async ({ page, unAutreJour }) => {

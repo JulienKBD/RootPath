@@ -197,7 +197,7 @@ Date : 2027-02-08   Niveau visé : 3
 ## À revoir`,
       legende: 'Une fiche par compétence, un journal par machine',
     },
-    "La partie « ce qui m'a bloqué » est la plus précieuse : c'est elle que tu reliras.",
+    "La partie « ce qui m'a bloqué » est la plus précieuse : c'est elle que tu reliras. Garde-la aussi dans ton Journal, avec « Blocage ? » sur la tâche : elle reviendra avec tes révisions.",
     { titre: 'Garder les preuves' },
     {
       code: `script -a session.log          # enregistre tout le terminal, « exit » pour finir

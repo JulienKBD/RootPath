@@ -1,7 +1,8 @@
 import { FLUX, type GenreArticle } from '@/contenu/flux'
 import type { Article, Flux } from '@/prisma/client'
-import { ajouterJours, jourEtMois, lundiDe, type Instant, type Jour } from './dates'
+import { ajouterJours, type Instant, type Jour } from './dates'
 import { JOURS_GARDES } from './flux'
+import { parSemaine } from './par-semaine'
 
 const MINUTE = 60_000
 export const FRAICHEUR = 3 * 60 * MINUTE
@@ -15,25 +16,12 @@ export const estEssentiel = ({ genre }: Pick<Article, 'genre'>): boolean =>
 const dernierJour = ({ publieLe, majLe }: Article): Jour =>
   majLe && majLe > publieLe ? majLe : publieLe
 
-function nomDeSemaine(lundi: Jour, aujourdhui: Jour): string {
-  const courant = lundiDe(aujourdhui)
-  if (lundi === courant) return 'Cette semaine'
-  if (lundi === ajouterJours(courant, -7)) return 'La semaine dernière'
-  return `Semaine du ${jourEtMois(lundi)}`
-}
-
 export function trierVeille(articles: readonly Article[], aujourdhui: Jour) {
   const tries = articles
     .map((article) => ({ article, jour: dernierJour(article) }))
     .sort((a, b) => b.jour.localeCompare(a.jour) || b.article.id - a.article.id)
   const limite = ajouterJours(aujourdhui, -JOURS_GARDES)
   const essentiels = tries.filter(({ article }) => estEssentiel(article))
-
-  const semaines = new Map<Jour, Article[]>()
-  for (const { article, jour } of tries) {
-    const lundi = lundiDe(jour)
-    semaines.set(lundi, [...(semaines.get(lundi) ?? []), article])
-  }
 
   return {
     aLire: essentiels
@@ -43,10 +31,9 @@ export function trierVeille(articles: readonly Article[], aujourdhui: Jour) {
     lusAujourdhui: essentiels
       .filter(({ article }) => article.luLe === aujourdhui)
       .map(({ article }) => article),
-    semaines: [...semaines].map(([lundi, siens]) => ({
-      lundi,
-      nom: nomDeSemaine(lundi, aujourdhui),
-      articles: siens,
+    semaines: parSemaine(tries, ({ jour }) => jour, aujourdhui).map(({ elements, ...semaine }) => ({
+      ...semaine,
+      articles: elements.map(({ article }) => article),
     })),
   }
 }
