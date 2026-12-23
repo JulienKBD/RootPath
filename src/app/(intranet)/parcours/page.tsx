@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { jourActuel } from '@/acces/appareil'
 import { exigerSession } from '@/acces/session'
+import { FicheOuverte } from '@/composants/parcours/fiche-ouverte'
 import { Fiches } from '@/composants/parcours/fiches'
 import { Phase, Transversales } from '@/composants/parcours/phase'
 import { Signal } from '@/composants/signal'
@@ -21,7 +22,7 @@ export default async function Parcours() {
   const bilan = dresserBilan(etat, aujourdhui)
 
   return (
-    <>
+    <FicheOuverte>
       <header>
         <p className="etiquette">~/parcours</p>
         <h1 className="mt-2.5 text-[1.75rem] leading-[1.15] font-bold tracking-[-0.025em] sm:text-4xl">
@@ -64,6 +65,6 @@ export default async function Parcours() {
         <Transversales etat={etat} bilan={bilan} />
       </div>
       <Fiches fiches={dresserFiches(etat)} aujourdhui={aujourdhui} />
-    </>
+    </FicheOuverte>
   )
 }

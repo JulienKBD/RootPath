@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers'
 import { exigerSession } from '@/acces/session'
 import { Annonces } from '@/composants/annonces'
+import { HorsConnexion } from '@/composants/hors-connexion'
 import { Navigation } from '@/composants/navigation'
 import { COOKIE_THEME, lireTheme } from '@/composants/theme'
 
@@ -9,6 +10,7 @@ export default async function Intranet({ children }: { children: React.ReactNode
   const theme = lireTheme((await cookies()).get(COOKIE_THEME)?.value)
   return (
     <Annonces>
+      <HorsConnexion />
       <a
         href="#contenu"
         className="bouton bouton-vert sr-only fixed top-3 left-3 z-50 focus:not-sr-only focus:fixed focus:px-4"

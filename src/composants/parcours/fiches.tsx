@@ -10,7 +10,7 @@ import { useAction } from '../action'
 import { Icone } from '../icones'
 import { Panneau } from '../panneau'
 import { Reponses } from '../tableau/reponses'
-import { useFicheOuverte } from './adresse'
+import { useFicheOuverte } from './fiche-ouverte'
 import { ChoixNiveau } from './choix-niveau'
 
 function Titre({ children }: { children: React.ReactNode }) {
@@ -100,7 +100,7 @@ function Contenu({ fiche, aujourdhui }: { fiche: Fiche; aujourdhui: Jour }) {
         {insecables(critere.charAt(0).toLowerCase() + critere.slice(1))}
       </p>
 
-      <ChoixNiveau key={`${code}-${fiche.niveau}-${fiche.preuve}`} fiche={fiche} />
+      <ChoixNiveau key={code} fiche={fiche} />
 
       {exerciceLe && (
         <div className="mt-4 text-[0.9375rem] text-doux">

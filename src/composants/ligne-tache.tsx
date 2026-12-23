@@ -33,7 +33,7 @@ export function LigneTache({ tache, niveau, aOuvrir = false, children }: Props) 
               href={lien}
               target="_blank"
               rel="noopener noreferrer"
-              className="-my-1.5 inline-flex items-center gap-1 py-1.5 underline decoration-trait-fort underline-offset-4 hover:text-texte"
+              className="inline-flex min-h-6 items-center gap-1 underline decoration-trait-fort underline-offset-4 hover:text-texte"
             >
               {majuscule(nomDuLien(lien))}
               <Icone nom="sortie" width="14" height="14" />

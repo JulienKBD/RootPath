@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useId, useOptimistic, useState } from 'react'
 import { noterCompetence } from '@/donnees/actions'
 import type { Fiche } from '@/regles/fiche'
 import { NIVEAU_MAX } from '@/regles/maitrise'
@@ -21,23 +21,28 @@ const NIVEAUX = [
  */
 export function ChoixNiveau({ fiche }: { fiche: Fiche }) {
   const { code, niveau, preuve } = fiche
-  const [choix, setChoix] = useState(niveau)
+  const [enregistre, setEnregistre] = useOptimistic(niveau)
+  /** Un choix qui attend sa confirmation. */
+  const [brouillon, setBrouillon] = useState<number | null>(null)
   const [enCours, lancer] = useAction()
   const champ = useId()
-  const aConfirmer = choix === NIVEAU_MAX ? niveau !== NIVEAU_MAX : niveau === NIVEAU_MAX
+  const choix = brouillon ?? enregistre
 
   function enregistrer(voulu: number, texte: string | null) {
     lancer(
-      () => noterCompetence(code, voulu, texte),
-      (reponse) => {
-        if (!reponse.ok) setChoix(niveau)
+      () => {
+        setEnregistre(voulu)
+        return noterCompetence(code, voulu, texte)
       },
+      (reponse) => reponse.ok && setBrouillon(null),
     )
   }
 
   function choisir(voulu: number) {
-    setChoix(voulu)
-    if (voulu !== NIVEAU_MAX && niveau !== NIVEAU_MAX) enregistrer(voulu, null)
+    if (voulu === enregistre) return setBrouillon(null)
+    if (voulu === NIVEAU_MAX || enregistre === NIVEAU_MAX) return setBrouillon(voulu)
+    setBrouillon(null)
+    enregistrer(voulu, null)
   }
 
   return (
@@ -59,9 +64,7 @@ export function ChoixNiveau({ fiche }: { fiche: Fiche }) {
                 name="niveau"
                 value={valeur}
                 checked={choix === valeur}
-                disabled={enCours}
                 onChange={() => choisir(valeur)}
-                className="sr-only"
               />
               <span className="w-3 font-mono" aria-hidden="true">
                 {valeur}
@@ -75,7 +78,7 @@ export function ChoixNiveau({ fiche }: { fiche: Fiche }) {
         </div>
       </fieldset>
 
-      {choix === NIVEAU_MAX && niveau !== NIVEAU_MAX && (
+      {brouillon === NIVEAU_MAX && (
         <div className="mt-4 grid gap-2">
           <label htmlFor={champ} className="text-[0.9375rem]">
             Ta preuve : note, script ou capture
@@ -88,19 +91,18 @@ export function ChoixNiveau({ fiche }: { fiche: Fiche }) {
             placeholder="Lien ou chemin du fichier"
             maxLength={2000}
             required
-            autoFocus
           />
         </div>
       )}
-      {aConfirmer && (
+      {brouillon !== null && (
         <button
-          className={`bouton mt-3 w-full ${choix === NIVEAU_MAX ? 'bouton-vert' : ''}`}
+          className={`bouton mt-3 w-full ${brouillon === NIVEAU_MAX ? 'bouton-vert' : ''}`}
           disabled={enCours}
         >
-          {choix === NIVEAU_MAX ? 'Valider le niveau 3' : `Redescendre au niveau ${choix}`}
+          {brouillon === NIVEAU_MAX ? 'Valider le niveau 3' : `Redescendre au niveau ${brouillon}`}
         </button>
       )}
-      {niveau === NIVEAU_MAX && preuve && (
+      {niveau === NIVEAU_MAX && brouillon === null && preuve && (
         <p className="mt-4 text-[0.9375rem] wrap-anywhere text-doux">
           Preuve : <Preuve texte={preuve} />
         </p>

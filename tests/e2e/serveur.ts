@@ -59,8 +59,8 @@ export async function lancer(base: string, port: number, horloge: string): Promi
 const COOKIE = 'authjs.session-token'
 
 /** Une session déjà ouverte : seuls les tests de connexion passent par le formulaire. */
-export async function cookieDeSession() {
-  const token = { sub: 'proprietaire', marque: empreinteCourte(EMPREINTE) }
+export async function cookieDeSession(empreinte = EMPREINTE) {
+  const token = { sub: 'proprietaire', marque: empreinteCourte(empreinte) }
   return {
     name: COOKIE,
     value: await encode({ token, secret: SECRET, salt: COOKIE }),

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { seDeconnecter } from '@/donnees/actions'
 import { Icone, type NomIcone } from './icones'
+import { Logo } from './logo'
 import { COOKIE_THEME, FONDS, type Theme } from './theme'
 
 const PAGES: { chemin: string; nom: string; court: string; icone: NomIcone }[] = [
@@ -12,14 +13,6 @@ const PAGES: { chemin: string; nom: string; court: string; icone: NomIcone }[] =
   { chemin: '/parcours', nom: 'Parcours', court: 'Parcours', icone: 'arbre' },
   { chemin: '/taches', nom: 'Tâches', court: 'Tâches', icone: 'agenda' },
 ]
-
-export function Logo() {
-  return (
-    <span className="font-mono text-xl font-semibold tracking-tight text-vert">
-      <span aria-hidden="true">&gt;_ </span>rootpath
-    </span>
-  )
-}
 
 function Reglages({ theme }: { theme: Theme }) {
   const [actuel, setActuel] = useState(theme)
@@ -62,7 +55,7 @@ export function Navigation({ theme }: { theme: Theme }) {
     <>
       {/* Ordinateur : colonne de gauche, comme sur la maquette. */}
       <header className="sticky top-0 hidden h-dvh flex-col border-r border-trait p-4 pt-5 lg:flex">
-        <Link href="/" className="rounded-lg px-3 py-3">
+        <Link href="/" className="rounded-lg px-3 py-3 text-xl">
           <Logo />
         </Link>
         <nav aria-label="Pages" className="mt-6 grid gap-1.5">

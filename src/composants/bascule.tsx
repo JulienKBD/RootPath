@@ -1,9 +1,8 @@
 'use client'
 
-import { useOptimistic, useTransition } from 'react'
+import { useEffect, useEffectEvent, useOptimistic, useRef } from 'react'
 import type { Reponse } from '@/donnees/actions'
-import { useAnnonce } from './annonces'
-import { envoyer } from './envoyer'
+import { useAction } from './action'
 import { Icone } from './icones'
 
 type Props = {
@@ -17,22 +16,30 @@ type Props = {
 /** Répond tout de suite au clic, puis revient en arrière si l'enregistrement échoue. */
 export function Bascule({ libelle, description, actif, action }: Props) {
   const [vu, setVu] = useOptimistic(actif)
-  const [, demarrer] = useTransition()
-  const annoncer = useAnnonce()
+  const [, lancer] = useAction()
+  const laCase = useRef<HTMLInputElement>(null)
 
-  function changer(voulu: boolean) {
-    demarrer(async () => {
+  const changer = (voulu: boolean) =>
+    lancer(() => {
       setVu(voulu)
-      const reponse = await envoyer(() => action(voulu))
-      if (!reponse.ok) annoncer(reponse.erreur, true)
-      else if (reponse.message) annoncer(reponse.message)
+      return action(voulu)
     })
-  }
+
+  // Sur un téléphone lent, on peut toucher la case avant que la page soit active : elle paraît cochée, mais
+  // personne n'a rien enregistré. On le fait dès que possible.
+  const rattraper = useEffectEvent(() => {
+    const touchee = laCase.current!.checked
+    if (touchee !== actif) changer(touchee)
+  })
+  useEffect(() => rattraper(), [])
 
   return (
     <label className="pastille">
       <input
+        ref={laCase}
         type="checkbox"
+        // Sinon Firefox remet l'ancien état des cases en rechargeant la page.
+        autoComplete="off"
         checked={vu}
         onChange={(evenement) => changer(evenement.target.checked)}
         aria-label={`${libelle} : ${description}`}

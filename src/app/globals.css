@@ -122,13 +122,15 @@
 
   /* « Fait » et « Appris » : une vraie case, avec une zone de toucher large. */
   .pastille {
-    @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-trait px-3 text-[0.9375rem] text-doux select-none hover:border-trait-fort hover:text-texte;
+    @apply relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-trait px-3 text-[0.9375rem] text-doux select-none hover:border-trait-fort hover:text-texte;
     @apply has-checked:border-transparent has-checked:bg-vert-fond has-checked:text-texte;
     @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-vert;
   }
 
-  .pastille input {
-    @apply sr-only;
+  /* La vraie case couvre tout le bouton : le doigt et les lecteurs d'écran visent la même zone. */
+  .pastille input,
+  .option input {
+    @apply absolute inset-0 size-full cursor-pointer opacity-0;
   }
 
   .pastille .coche {
@@ -141,7 +143,7 @@
 
   /* Un choix parmi plusieurs, sur toute la largeur. */
   .option {
-    @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-trait px-3.5 py-2 text-doux hover:border-trait-fort hover:text-texte;
+    @apply relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-trait px-3.5 py-2 text-doux hover:border-trait-fort hover:text-texte;
     @apply has-checked:border-vert has-checked:bg-vert-fond has-checked:text-texte;
     @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-vert;
   }

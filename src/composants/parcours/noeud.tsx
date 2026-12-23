@@ -2,7 +2,7 @@
 
 import { Icone } from '../icones'
 import { Signal } from '../signal'
-import { useFicheOuverte } from './adresse'
+import { useFicheOuverte } from './fiche-ouverte'
 
 type Props = { code: string; titre: string; niveau: number; expliquee: boolean }
 

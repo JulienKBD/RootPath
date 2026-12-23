@@ -39,7 +39,7 @@ export function Code({ code, niveau }: { code: string; niveau: number }) {
     <Link
       href={`/parcours?c=${code}`}
       title={competence(code)?.titre}
-      className="etiquette -my-1.5 inline-flex items-center gap-1.5 rounded-sm py-1.5 hover:text-texte hover:underline hover:underline-offset-4"
+      className="etiquette inline-flex min-h-6 items-center gap-1.5 rounded-sm hover:text-texte hover:underline hover:underline-offset-4"
     >
       {code}
       <Signal niveau={niveau} />
