@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { jourActuel } from '@/acces/appareil'
-import { exigerSession } from '@/acces/session'
+import { exigerSession, fermerSession } from '@/acces/session'
 import { quand, type Jour } from '@/regles/dates'
 import { XP } from '@/regles/xp'
 import { Refus } from './base'
@@ -120,6 +120,5 @@ export const marquerProjet = async (id: string, termine: boolean, texte: string 
   })
 
 export async function seDeconnecter(): Promise<void> {
-  const { signOut } = await import('@/acces/auth')
-  await signOut({ redirectTo: '/connexion' })
+  await fermerSession()
 }

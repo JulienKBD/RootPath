@@ -73,6 +73,13 @@ Mot de passe haché (scrypt) dans une variable d'environnement, 5 essais par qua
 vérifiée dans chaque page **et** chaque action, cookies `HttpOnly`, politique de contenu stricte (CSP), adresses de
 tâches limitées à http(s), entrées validées côté serveur.
 
+## Décisions prises en construisant
+
+- **Hors connexion**, une case cochée attend le réseau et part toute seule à son retour, tant que la page reste ouverte.
+  C'est une option encore expérimentale de Next (`useOffline`), couverte par un test.
+- **Restauration** : l'export se relit avec `pnpm restaurer`, ce qui sert aussi à déménager la base vers l'Europe.
+- La **veille** du dimanche est une tâche à part (20 min), à côté de la fiche (40 min).
+
 ## Laissé au développeur
 
 Découpage des fichiers, libellés, contenu des 52 semaines (à partir des sections 2 à 5 de la feuille de route, liens

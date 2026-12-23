@@ -63,6 +63,12 @@ model Projet {
   preuve    String
 }
 
+/// Sessions fermées avec « Se déconnecter ». Gardées pour toujours : un cookie copié peut être prolongé sans fin.
+model SessionFermee {
+  id String   @id
+  le DateTime @default(now())
+}
+
 /// Connexions ratées, effacées au bout d'un quart d'heure.
 model Tentative {
   id      Int      @id @default(autoincrement())

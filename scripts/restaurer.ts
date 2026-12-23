@@ -23,7 +23,13 @@ if ((faites > 0 || notees > 0) && accord !== '--remplacer') {
   )
   process.exitCode = 1
 } else {
-  const { taches, competences } = await restaurer(JSON.parse(readFileSync(fichier, 'utf8')))
-  console.log(`Restauré : ${taches.length} tâches et ${competences.length} compétences.`)
+  try {
+    const { taches, competences } = await restaurer(JSON.parse(readFileSync(fichier, 'utf8')))
+    console.log(`Restauré : ${taches.length} tâches et ${competences.length} compétences.`)
+  } catch (erreur) {
+    // Fichier absent, illisible ou étranger : la base n'a pas été touchée.
+    console.error(`Rien n'a été changé. ${erreur instanceof Error ? erreur.message : erreur}`)
+    process.exitCode = 1
+  }
 }
 await base.$disconnect()

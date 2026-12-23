@@ -1,0 +1,2 @@
+# Écrit pour `prisma migrate diff` : il en déduit le type de base.
+provider = "sqlite"

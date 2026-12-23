@@ -1,4 +1,4 @@
-import { expect, ligne, test, xp } from './test'
+import { expect, ligne, prete, test, xp } from './test'
 import { cookieDeSession, MOT_DE_PASSE } from './serveur'
 
 test.describe('sans session', () => {
@@ -110,6 +110,29 @@ test('renvoie à la connexion quand la session a expiré pendant qu’on coche',
   await context.clearCookies({ name: 'authjs.session-token' })
   await ligne(page, 'des identifiants en clair').getByLabel(/^Fait/).check()
   await expect(page).toHaveURL('/connexion')
+})
+
+test('une copie du cookie ne vaut plus rien après la déconnexion', async ({ context, page }) => {
+  await page.goto('/')
+  await prete(page)
+  const copie = (await context.cookies()).find(({ name }) => name === 'authjs.session-token')!
+  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await expect(page).toHaveURL('/connexion')
+
+  // Volée avant, ou remise par une réponse partie avant la déconnexion et arrivée après.
+  await context.addCookies([copie])
+  for (const chemin of ['/', '/parcours', '/taches']) {
+    await page.goto(chemin)
+    await expect(page).toHaveURL(/\/connexion/)
+    await expect(page.getByLabel('Mot de passe')).toBeVisible()
+  }
+  const reponse = await page.request.get('/api/export', { maxRedirects: 0 })
+  expect(reponse.status()).toBe(307)
+})
+
+test('une session ouverte ne revoit pas la page de connexion', async ({ page }) => {
+  await page.goto('/connexion?retour=/taches')
+  await expect(page).toHaveURL('/taches')
 })
 
 test('se déconnecte', async ({ page }) => {

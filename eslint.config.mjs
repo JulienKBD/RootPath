@@ -4,7 +4,14 @@ import prettier from 'eslint-config-prettier'
 
 const reglages = [
   {
-    ignores: ['.next/', '.superpowers/', 'src/prisma/', 'next-env.d.ts', 'playwright-report/'],
+    ignores: [
+      '.next/',
+      '.superpowers/',
+      'src/prisma/',
+      'next-env.d.ts',
+      'playwright-report/',
+      'test-results/',
+    ],
   },
   ...nextVitals,
   ...nextTypescript,

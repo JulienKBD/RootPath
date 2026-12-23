@@ -1,0 +1,6 @@
+-- CreateTable
+CREATE TABLE "SessionFermee" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "le" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
