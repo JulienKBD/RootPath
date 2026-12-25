@@ -34,6 +34,7 @@ export const LIENS = {
   thmBurp: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/burpsuitebasics' },
   thmRepeater: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/burpsuiterepeater' },
   thmAcces: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/owaspbrokenaccesscontrol' },
+  thmMitre: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/mitre' },
 
   // Leçons
   manChmod: { nom: 'le manuel', url: 'https://man7.org/linux/man-pages/man1/chmod.1.html' },
@@ -61,6 +62,37 @@ export const LIENS = {
   owaspEntetes: {
     nom: "l'OWASP",
     url: 'https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html',
+  },
+  owaspRest: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html',
+  },
+  owaspMenaces: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html',
+  },
+  owaspErreurs: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html',
+  },
+  owaspJournaux: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html',
+  },
+  top10Chaine: {
+    nom: "l'OWASP Top 10",
+    url: 'https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/',
+  },
+  npmAudit: { nom: 'la doc npm', url: 'https://docs.npmjs.com/cli/commands/npm-audit/' },
+  openapi: { nom: 'le guide OpenAPI', url: 'https://learn.openapis.org/' },
+  wstgStable: { nom: 'le WSTG 4.2', url: 'https://wstg.owasp.org/v4.2/' },
+  rapportsPublics: {
+    nom: 'le dépôt GitHub',
+    url: 'https://github.com/juliocesarfort/public-pentesting-reports',
+  },
+  navigateurAttack: {
+    nom: 'ATT&CK Navigator',
+    url: 'https://mitre-attack.github.io/attack-navigator/',
   },
   mdnCookies: {
     nom: 'MDN',

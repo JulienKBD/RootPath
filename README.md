@@ -5,7 +5,7 @@ Il ne lance aucun lab : il dit quoi faire aujourd'hui, garde la trace et renvoie
 
 - **Tableau de bord** : la séance du jour, les révisions dues, le chemin parcouru, la maîtrise réelle et prévue.
 - **Parcours** : l'arbre des compétences, notées de 0 à 3. Le niveau 3 demande une preuve.
-- **Leçons et quiz** : une leçon courte par compétence, et un quiz qui valide les révisions. 19 écrites sur 47.
+- **Leçons et quiz** : une leçon courte par compétence, et un quiz qui valide les révisions. 28 écrites sur 47.
 - **Progression** et **Badges** : courbe, heures, pratique, XP, 23 badges et les certifications, PT1 en tête.
 - **Veille** : l'essentiel du CERT-FR, de la CISA et de PortSwigger, et tes résumés en cinq lignes.
 - **Journal** : ce qui bloque, ce qui a débloqué, et une recherche. Les fiches longues restent dans un dépôt Git à part.
