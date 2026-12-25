@@ -6,8 +6,9 @@ import { decouper, minutesDeLecture } from '@/regles/lecon'
 
 const modules = Object.values(MODULES).filter((module) => module !== undefined)
 
-it('couvre les fondamentaux et la première semaine', () => {
-  for (const code of [...codesDeLaPhase('P1'), 'PEN-1', 'REP-1', 'VEI-1'])
+it('couvre les fondamentaux, la première semaine et le début du web', () => {
+  const web = ['WEB-1', 'WEB-2', 'WEB-3', 'WEB-4']
+  for (const code of [...codesDeLaPhase('P1'), 'PEN-1', 'REP-1', 'VEI-1', ...web])
     expect(MODULES[code], code).toBeDefined()
   for (const [code, module] of Object.entries(MODULES)) {
     expect(competence(code), code).toBeDefined()

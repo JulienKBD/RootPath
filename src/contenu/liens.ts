@@ -29,6 +29,12 @@ export const LIENS = {
   thmPentest: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/pentestingfundamentals' },
   thmRapport: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/writingpentestreports' },
 
+  // Idem, le 26 décembre 2026.
+  thmHttp: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/httpindetail' },
+  thmBurp: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/burpsuitebasics' },
+  thmRepeater: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/burpsuiterepeater' },
+  thmAcces: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/owaspbrokenaccesscontrol' },
+
   // Leçons
   manChmod: { nom: 'le manuel', url: 'https://man7.org/linux/man-pages/man1/chmod.1.html' },
   journalctl: { nom: 'le manuel', url: 'https://man7.org/linux/man-pages/man1/journalctl.1.html' },
@@ -43,6 +49,26 @@ export const LIENS = {
   owaspTls: {
     nom: "l'OWASP",
     url: 'https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html',
+  },
+  owaspSessions: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html',
+  },
+  owaspAcces: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html',
+  },
+  owaspEntetes: {
+    nom: "l'OWASP",
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html',
+  },
+  mdnCookies: {
+    nom: 'MDN',
+    url: 'https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Cookies',
+  },
+  top10Reglages: {
+    nom: "l'OWASP Top 10",
+    url: 'https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/',
   },
   alertesCertfr: { nom: 'le CERT-FR', url: 'https://cert.cyber.gouv.fr/alerte/' },
   guideCvss: { nom: 'le guide CVSS', url: 'https://www.first.org/cvss/v4.0/user-guide' },

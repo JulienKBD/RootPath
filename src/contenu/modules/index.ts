@@ -4,6 +4,7 @@ import { PEN_1, REP_1, VEI_1 } from './pratique'
 import { NET_1, NET_2, NET_3, NET_4 } from './reseau'
 import { SCR_1, SCR_2 } from './scripts'
 import { LIN_1, LIN_2, LIN_3, WIN_1 } from './systemes'
+import { WEB_1, WEB_2, WEB_3, WEB_4 } from './web'
 
 const LISTE: Module[] = [
   LIN_1,
@@ -21,6 +22,10 @@ const LISTE: Module[] = [
   PEN_1,
   REP_1,
   VEI_1,
+  WEB_1,
+  WEB_2,
+  WEB_3,
+  WEB_4,
 ]
 
 /**
