@@ -21,6 +21,9 @@ it('couvre les fondamentaux, le web, la reconnaissance, l’annuaire et la défe
     'PEN-10',
     'AD-1',
     'AD-2',
+    'AD-3',
+    'AD-4',
+    'AD-5',
     'AD-6',
   ]
   const transversal = ['REP-1', 'REP-2', 'REP-3', 'REP-4', 'DEF-1', 'DEF-2', 'VEI-1']

@@ -1,3 +1,4 @@
+import { AD_3, AD_4, AD_5 } from './annuaire-attaques'
 import { PEN_4, PEN_5, PEN_6, PEN_7, PEN_8, PEN_9, PEN_10 } from './exploitation'
 import { AD_1, AD_2, AD_6 } from './annuaire'
 import { CRY_1, CRY_2 } from './crypto'
@@ -53,6 +54,9 @@ const LISTE: Module[] = [
   PEN_8,
   PEN_9,
   PEN_10,
+  AD_3,
+  AD_4,
+  AD_5,
 ]
 
 /**
