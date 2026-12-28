@@ -1,8 +1,10 @@
+import { AD_1, AD_2, AD_6 } from './annuaire'
 import { CRY_1, CRY_2 } from './crypto'
 import { DEF_1, DEF_2 } from './defense'
 import type { Module } from './modele'
 import { PEN_1, REP_1, VEI_1 } from './pratique'
 import { REP_2, REP_3, REP_4 } from './rapport'
+import { PEN_2, PEN_3 } from './reconnaissance'
 import { NET_1, NET_2, NET_3, NET_4 } from './reseau'
 import { SCR_1, SCR_2 } from './scripts'
 import { LIN_1, LIN_2, LIN_3, WIN_1 } from './systemes'
@@ -38,6 +40,11 @@ const LISTE: Module[] = [
   REP_4,
   DEF_1,
   DEF_2,
+  PEN_2,
+  PEN_3,
+  AD_1,
+  AD_2,
+  AD_6,
 ]
 
 /**

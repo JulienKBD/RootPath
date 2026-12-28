@@ -36,6 +36,11 @@ export const LIENS = {
   thmAcces: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/owaspbrokenaccesscontrol' },
   thmMitre: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/mitre' },
 
+  // Idem, le 28 décembre 2026.
+  thmPassif: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/passiverecon' },
+  thmReseauSecurite: { nom: 'TryHackMe', url: 'https://tryhackme.com/module/network-security' },
+  thmAd: { nom: 'TryHackMe', url: 'https://tryhackme.com/room/winadbasics' },
+
   // Leçons
   manChmod: { nom: 'le manuel', url: 'https://man7.org/linux/man-pages/man1/chmod.1.html' },
   journalctl: { nom: 'le manuel', url: 'https://man7.org/linux/man-pages/man1/journalctl.1.html' },
@@ -169,6 +174,11 @@ export const LIENS = {
 
   // Réseau et systèmes
   nmap: { nom: 'le guide Nmap', url: 'https://nmap.org/man/fr/' },
+  nmapEtats: {
+    nom: 'le guide Nmap',
+    url: 'https://nmap.org/book/man-port-scanning-basics.html',
+  },
+  crtsh: { nom: 'crt.sh', url: 'https://crt.sh/' },
   metasploit: { nom: 'la doc Metasploit', url: 'https://docs.metasploit.com/' },
   hashcat: { nom: 'le wiki Hashcat', url: 'https://hashcat.net/wiki/' },
   gtfobins: { nom: 'GTFOBins', url: 'https://gtfobins.org/' },
@@ -196,6 +206,30 @@ export const LIENS = {
   evenements: {
     nom: 'Microsoft Learn',
     url: 'https://learn.microsoft.com/fr-fr/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor',
+  },
+  installerAd: {
+    nom: 'Microsoft Learn',
+    url: 'https://learn.microsoft.com/fr-fr/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-',
+  },
+  rc4: {
+    nom: 'Microsoft Learn',
+    url: 'https://learn.microsoft.com/fr-fr/windows-server/security/kerberos/detect-remediate-rc4-kerberos',
+  },
+  evenement4769: {
+    nom: 'Microsoft Learn',
+    url: 'https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769',
+  },
+  laps: {
+    nom: 'Microsoft Learn',
+    url: 'https://learn.microsoft.com/fr-fr/windows-server/identity/laps/laps-overview',
+  },
+  anssiAd: {
+    nom: "l'ANSSI",
+    url: 'https://cyber.gouv.fr/publications/recommandations-pour-ladministration-securisee-des-si-reposant-sur-ad',
+  },
+  kerberoasting: {
+    nom: 'MITRE ATT&CK',
+    url: 'https://attack.mitre.org/techniques/T1558/003/',
   },
   bloodhound: { nom: 'la doc BloodHound', url: 'https://bloodhound.specterops.io/home' },
   goad: { nom: 'GOAD', url: 'https://github.com/Orange-Cyberdefense/GOAD' },
